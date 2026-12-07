@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Code2, Download, Terminal } from 'lucide-react';
+import { Menu, X, Terminal, Sun, Moon } from 'lucide-react';
 
-const Navbar = () => {
+const Navbar = ({ theme, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -19,7 +19,6 @@ const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 40);
 
-      // Section intersection detection
       const sections = ['hero', 'about', 'skills', 'projects', 'education', 'certifications', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
@@ -50,12 +49,14 @@ const Navbar = () => {
         zIndex: 1000,
         padding: isScrolled ? '14px 24px' : '22px 24px',
         background: isScrolled
-          ? 'rgba(255, 255, 255, 0.45)'
+          ? (theme === 'dark' ? 'rgba(10, 13, 20, 0.75)' : 'rgba(255, 255, 255, 0.65)')
           : 'transparent',
         backdropFilter: isScrolled ? 'blur(20px) saturate(180%)' : 'none',
         WebkitBackdropFilter: isScrolled ? 'blur(20px) saturate(180%)' : 'none',
-        borderBottom: isScrolled ? '1px solid rgba(255, 255, 255, 0.6)' : 'none',
-        boxShadow: isScrolled ? '0 10px 30px rgba(15, 23, 42, 0.05)' : 'none',
+        borderBottom: isScrolled
+          ? (theme === 'dark' ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(255, 255, 255, 0.6)')
+          : 'none',
+        boxShadow: isScrolled ? '0 10px 30px rgba(15, 23, 42, 0.08)' : 'none',
         transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
       }}
     >
@@ -97,7 +98,7 @@ const Navbar = () => {
               style={{
                 fontSize: '1.25rem',
                 fontWeight: 800,
-                color: '#0f172a',
+                color: theme === 'dark' ? '#f8fafc' : '#0f172a',
                 letterSpacing: '-0.02em',
               }}
             >
@@ -123,7 +124,9 @@ const Navbar = () => {
                 key={link.name}
                 href={link.href}
                 style={{
-                  color: isActive ? '#4f46e5' : '#334155',
+                  color: isActive
+                    ? '#4f46e5'
+                    : (theme === 'dark' ? '#cbd5e1' : '#334155'),
                   fontSize: '0.95rem',
                   fontWeight: isActive ? 700 : 600,
                   position: 'relative',
@@ -149,8 +152,29 @@ const Navbar = () => {
           })}
         </nav>
 
-        {/* CTA Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        {/* Action Controls & CTA */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          {/* Theme Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            style={{
+              width: '40px',
+              height: '40px',
+              borderRadius: '12px',
+              background: theme === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(241, 245, 249, 0.9)',
+              border: theme === 'dark' ? '1px solid rgba(255, 255, 255, 0.15)' : '1px solid rgba(203, 213, 225, 0.8)',
+              color: theme === 'dark' ? '#fef08a' : '#4f46e5',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
+            title={theme === 'dark' ? 'Switch to Light Glass Mode' : 'Switch to Dark Glass Mode'}
+          >
+            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+
           <a
             href="#contact"
             className="btn btn-primary"
@@ -163,9 +187,9 @@ const Navbar = () => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             style={{
-              background: 'rgba(255, 255, 255, 0.8)',
+              background: theme === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.8)',
               border: '1px solid rgba(226, 232, 240, 0.8)',
-              color: '#0f172a',
+              color: theme === 'dark' ? '#ffffff' : '#0f172a',
               padding: '8px',
               borderRadius: '10px',
               cursor: 'pointer',
@@ -187,7 +211,7 @@ const Navbar = () => {
             top: '100%',
             left: 0,
             right: 0,
-            background: 'rgba(255, 255, 255, 0.96)',
+            background: theme === 'dark' ? 'rgba(10, 13, 20, 0.96)' : 'rgba(255, 255, 255, 0.96)',
             backdropFilter: 'blur(20px)',
             borderBottom: '1px solid rgba(226, 232, 240, 0.8)',
             padding: '24px',
@@ -203,7 +227,7 @@ const Navbar = () => {
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
               style={{
-                color: '#0f172a',
+                color: theme === 'dark' ? '#f8fafc' : '#0f172a',
                 fontSize: '1.1rem',
                 fontWeight: 600,
                 padding: '8px 0',

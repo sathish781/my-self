@@ -4,6 +4,8 @@ const mongoose = require('mongoose');
 require('dotenv').config();
 
 const messageRoutes = require('./routes/messageRoutes');
+const aiRoutes = require('./routes/aiRoutes');
+const projectRoutes = require('./routes/projectRoutes');
 
 const app = express();
 
@@ -20,13 +22,16 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {
   res.json({
     status: 'online',
-    message: '🚀 Sathish Portfolio API Server is running smoothly!',
+    message: '🚀 Sathish Portfolio API Server is running smoothly with AI capabilities!',
+    features: ['Contact Messages API', 'AI Assistant Chatbot API', 'Project Engagement Analytics API'],
     timestamp: new Date().toISOString()
   });
 });
 
 // Routes
 app.use('/api/messages', messageRoutes);
+app.use('/api/ai-chat', aiRoutes);
+app.use('/api/projects', projectRoutes);
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

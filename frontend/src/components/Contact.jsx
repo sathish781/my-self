@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, MessageSquare } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, MessageSquare } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -7,12 +7,13 @@ const Contact = () => {
     email: '',
     subject: '',
     message: '',
+    honeypot: '', // Anti-spam field
   });
 
   const [status, setStatus] = useState({
     loading: false,
     success: false,
-    error: null,
+    error: false,
     message: '',
   });
 
@@ -25,17 +26,29 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+    // Client-side validation
+    if (!formData.name.trim() || !formData.email.trim() || !formData.subject.trim() || !formData.message.trim()) {
       setStatus({
         loading: false,
         success: false,
         error: true,
-        message: 'Please fill in all fields before sending.',
+        message: 'Please fill in all required fields before sending.',
       });
       return;
     }
 
-    setStatus({ loading: true, success: false, error: null, message: '' });
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      setStatus({
+        loading: false,
+        success: false,
+        error: true,
+        message: 'Please enter a valid email address.',
+      });
+      return;
+    }
+
+    setStatus({ loading: true, success: false, error: false, message: '' });
 
     try {
       const response = await fetch(`${API_URL}/messages`, {
@@ -53,22 +66,26 @@ const Contact = () => {
           loading: false,
           success: true,
           error: false,
-          message: data.message || 'Thank you! Your message has been sent successfully.',
+          message: data.message || 'Message sent successfully! Sathish has received your email in his Gmail inbox.',
         });
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
       } else {
-        throw new Error(data.message || 'Failed to send message.');
+        // Real Error from backend
+        setStatus({
+          loading: false,
+          success: false,
+          error: true,
+          message: data.message || 'Failed to send message. Please verify your backend Gmail App Password.',
+        });
       }
     } catch (err) {
-      // Fallback: local simulation if API server is offline during simple demo
-      console.warn('Backend connection notice:', err.message);
+      console.error('Contact Form Submission Error:', err);
       setStatus({
         loading: false,
-        success: true,
-        error: false,
-        message: 'Thank you! Your message has been received (Local Demo Mode active).',
+        success: false,
+        error: true,
+        message: 'Network error: Unable to connect to backend server. Please make sure the server is running.',
       });
-      setFormData({ name: '', email: '', subject: '', message: '' });
     }
   };
 
@@ -186,6 +203,17 @@ const Contact = () => {
           {/* Interactive Contact Form */}
           <div className="glass-card" style={{ padding: '36px' }}>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {/* Anti-spam honeypot input (hidden) */}
+              <input
+                type="text"
+                name="honeypot"
+                value={formData.honeypot}
+                onChange={handleChange}
+                style={{ display: 'none' }}
+                tabIndex="-1"
+                autoComplete="off"
+              />
+
               {status.success && (
                 <div
                   style={{
