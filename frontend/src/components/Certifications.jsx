@@ -4,88 +4,81 @@ import { Award, ShieldCheck, BadgeCheck, Trophy, Flame, Sparkles } from 'lucide-
 const Certifications = () => {
   const [activeTab, setActiveTab] = useState('All');
 
-  const tabs = ['All', 'Certifications', 'Hackathons & Events'];
+  const tabs = ['All', 'Certifications', 'Hackathons & Achievements'];
 
   const items = [
     // Certifications
     {
       type: 'Certifications',
       title: 'Programming in Java',
-      issuer: 'NPTEL',
+      issuer: 'NPTEL Certification',
       date: '2025',
-      badgeColor: '#38bdf8',
       description:
-        'Certified in core Java programming concepts, object-oriented programming (OOP), data structures, and algorithmic problem solving.',
-      skills: ['Java', 'OOP', 'Data Structures', 'Problem Solving'],
-      icon: <BadgeCheck size={22} />,
+        'Certified in core Java programming concepts, object-oriented programming (OOP), data structures, and algorithmic logic.',
+      skills: ['Java', 'OOP', 'Data Structures', 'Algorithmic Problem Solving'],
+      icon: <BadgeCheck size={20} />,
     },
     {
       type: 'Certifications',
       title: 'React.js Web Development',
       issuer: 'Frontend Specialization',
       date: '2026',
-      badgeColor: '#6366f1',
       description:
-        'Mastered React.js fundamentals, component lifecycle, custom hooks, dynamic rendering, and modern web application development.',
-      skills: ['React.js', 'Frontend Dev', 'Hooks', 'Web Architecture'],
-      icon: <BadgeCheck size={22} />,
+        'Mastered React.js fundamentals, component architecture, custom hooks, dynamic rendering, and responsive UI design.',
+      skills: ['React.js', 'Frontend Architecture', 'Hooks', 'Responsive Web'],
+      icon: <BadgeCheck size={20} />,
     },
     {
       type: 'Certifications',
       title: 'Cloud Computing Fundamentals',
       issuer: 'Cloud Technology Specialization',
       date: '2026',
-      badgeColor: '#06b6d4',
       description:
-        'Gained in-depth knowledge of cloud computing architecture, infrastructure fundamentals, virtualization, and cloud deployment models.',
-      skills: ['Cloud Computing', 'Infrastructure', 'Deployment', 'Web Hosting'],
-      icon: <BadgeCheck size={22} />,
+        'Gained in-depth knowledge of cloud architecture, infrastructure fundamentals, web hosting, and cloud deployment models.',
+      skills: ['Cloud Architecture', 'Web Hosting', 'Infrastructure', 'Deployment'],
+      icon: <BadgeCheck size={20} />,
     },
 
     // Hackathons & Achievements
     {
-      type: 'Hackathons & Events',
+      type: 'Hackathons & Achievements',
       title: 'Adobe University Hackathon',
       issuer: 'Adobe / Unstop',
       date: '9 August 2026',
-      badgeColor: '#f43f5e',
       description:
-        'Participated in the prestigious Adobe University Hackathon, collaborating on technology-driven solutions and rapid product design.',
-      skills: ['Hackathon', 'Collaborative Design', 'Problem Solving', 'Product Strategy'],
-      icon: <Trophy size={22} />,
+        'Participated in the prestigious Adobe University Hackathon, collaborating on tech-driven solutions and rapid application design.',
+      skills: ['National Competition', 'Product Strategy', 'Problem Solving'],
+      icon: <Trophy size={20} />,
     },
     {
-      type: 'Hackathons & Events',
+      type: 'Hackathons & Achievements',
       title: 'TENSOR’26 – 24 Hour National AI Hackathon',
       issuer: 'Dept of AIML & IEEE Student Branch, SRMIST',
       date: '16–17 August 2026',
-      badgeColor: '#a855f7',
       description:
-        'Represented Sri Shakthi Institute of Engineering and Technology in a intense 24-hour national-level AI hackathon building smart solution prototypes.',
+        'Represented Sri Shakthi Institute of Engineering and Technology in an intense 24-hour national AI hackathon building AI prototypes.',
       skills: ['AI & ML', '24-Hour Hackathon', 'IEEE SRM', 'Python & Flask'],
-      icon: <Flame size={22} />,
+      icon: <Flame size={20} />,
     },
     {
-      type: 'Hackathons & Events',
+      type: 'Hackathons & Achievements',
       title: 'JCT SDG Hackathon 2026',
-      issuer: 'JCT College of Engineering and Technology (Autonomous)',
+      issuer: 'JCT College of Engineering and Technology',
       date: '2026',
-      badgeColor: '#10b981',
       description:
-        'Participated in a regional hackathon focused on engineering technology-driven solutions aligned with United Nations Sustainable Development Goals.',
-      skills: ['Sustainable Dev', 'Hackathon', 'AI Solutions', 'Social Impact'],
-      icon: <Trophy size={22} />,
+        'Competed in a regional hackathon focused on engineering technology-driven solutions aligned with Sustainable Development Goals.',
+      skills: ['Sustainable AI', 'Hackathon Prototype', 'Social Impact'],
+      icon: <Trophy size={20} />,
     },
     {
-      type: 'Hackathons & Events',
+      type: 'Hackathons & Achievements',
       title: 'QuizOff 2026 – India’s Biggest AI Quiz',
       issuer: 'CampusCrew / Unstop',
       date: '19 July 2026',
-      badgeColor: '#f59e0b',
       description:
-        'Competed in India’s largest national AI quiz competition testing deep knowledge in artificial intelligence, machine learning, and emerging tech.',
-      skills: ['Artificial Intelligence', 'AI & ML Concepts', 'National Competition'],
-      icon: <Sparkles size={22} />,
+        'Competed in India’s largest national AI quiz competition testing deep knowledge in artificial intelligence and machine learning.',
+      skills: ['Artificial Intelligence', 'Machine Learning', 'National Event'],
+      icon: <Sparkles size={20} />,
     },
   ];
 
@@ -95,7 +88,7 @@ const Certifications = () => {
   return (
     <section id="certifications">
       <div className="section-container">
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <div className="section-title-badge">
             <ShieldCheck size={14} />
             Credentials & Achievements
@@ -108,13 +101,13 @@ const Certifications = () => {
           </p>
         </div>
 
-        {/* Filter Tabs */}
+        {/* Tabs */}
         <div
           style={{
             display: 'flex',
             justifyContent: 'center',
-            gap: '12px',
-            marginBottom: '40px',
+            gap: '8px',
+            marginBottom: '36px',
             flexWrap: 'wrap',
           }}
         >
@@ -123,18 +116,14 @@ const Certifications = () => {
               key={tab}
               onClick={() => setActiveTab(tab)}
               style={{
-                padding: '10px 24px',
+                padding: '8px 20px',
                 borderRadius: 'var(--radius-full)',
-                border: activeTab === tab ? '1px solid #4f46e5' : '1px solid rgba(203, 213, 225, 0.8)',
-                background:
-                  activeTab === tab
-                    ? 'linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(8, 145, 178, 0.15))'
-                    : 'rgba(255, 255, 255, 0.8)',
-                color: activeTab === tab ? '#4f46e5' : '#334155',
+                border: activeTab === tab ? '1px solid var(--accent-terracotta)' : '1px solid var(--border-color)',
+                background: activeTab === tab ? 'var(--accent-terracotta-light)' : 'var(--bg-secondary)',
+                color: activeTab === tab ? 'var(--accent-terracotta)' : 'var(--text-muted)',
                 fontWeight: activeTab === tab ? 700 : 600,
-                fontSize: '0.9rem',
+                fontSize: '0.875rem',
                 cursor: 'pointer',
-                boxShadow: activeTab === tab ? '0 4px 14px rgba(79, 70, 229, 0.2)' : '0 2px 8px rgba(15, 23, 42, 0.04)',
                 transition: 'all 0.2s ease',
               }}
             >
@@ -143,12 +132,12 @@ const Certifications = () => {
           ))}
         </div>
 
-        {/* Certifications & Hackathons Grid */}
+        {/* Grid */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '28px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '20px',
           }}
         >
           {filteredItems.map((item, index) => (
@@ -159,8 +148,7 @@ const Certifications = () => {
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                padding: '28px',
-                position: 'relative',
+                padding: '24px',
               }}
             >
               <div>
@@ -169,34 +157,33 @@ const Certifications = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    marginBottom: '16px',
+                    marginBottom: '14px',
                   }}
                 >
                   <div
                     style={{
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '12px',
-                      background: `rgba(255, 255, 255, 0.9)`,
-                      border: `2px solid ${item.badgeColor}`,
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '10px',
+                      background: 'var(--bg-secondary)',
+                      border: '1px solid var(--border-color)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: item.badgeColor,
-                      boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
+                      color: item.type === 'Certifications' ? 'var(--accent-green)' : 'var(--accent-terracotta)',
                     }}
                   >
                     {item.icon}
                   </div>
                   <span
                     style={{
-                      fontSize: '0.78rem',
-                      padding: '4px 10px',
+                      fontSize: '0.75rem',
+                      padding: '3px 8px',
                       borderRadius: 'var(--radius-full)',
-                      background: 'rgba(241, 245, 249, 0.9)',
-                      color: '#475569',
+                      background: 'var(--bg-secondary)',
+                      color: 'var(--text-dim)',
                       fontWeight: 600,
-                      border: '1px solid rgba(203, 213, 225, 0.8)',
+                      border: '1px solid var(--border-color)',
                     }}
                   >
                     {item.date}
@@ -206,23 +193,22 @@ const Certifications = () => {
                 <div
                   style={{
                     fontSize: '0.75rem',
-                    fontWeight: 800,
+                    fontWeight: 700,
                     textTransform: 'uppercase',
                     letterSpacing: '0.5px',
-                    color: item.badgeColor,
-                    marginBottom: '6px',
+                    color: item.type === 'Certifications' ? 'var(--accent-green)' : 'var(--accent-terracotta)',
+                    marginBottom: '4px',
                   }}
                 >
-                  {item.type === 'Certifications' ? 'Verified Course' : 'National Event / Hackathon'}
+                  {item.type}
                 </div>
 
                 <h3
                   style={{
-                    fontSize: '1.2rem',
-                    color: '#0f172a',
-                    fontWeight: 800,
-                    marginBottom: '6px',
-                    lineHeight: 1.3,
+                    fontSize: '1.15rem',
+                    color: 'var(--text-main)',
+                    fontWeight: 700,
+                    marginBottom: '4px',
                   }}
                 >
                   {item.title}
@@ -230,10 +216,10 @@ const Certifications = () => {
 
                 <div
                   style={{
-                    fontSize: '0.9rem',
-                    color: '#4f46e5',
-                    fontWeight: 700,
-                    marginBottom: '14px',
+                    fontSize: '0.85rem',
+                    color: 'var(--text-muted)',
+                    fontWeight: 600,
+                    marginBottom: '12px',
                   }}
                 >
                   {item.issuer}
@@ -241,11 +227,11 @@ const Certifications = () => {
 
                 <p
                   style={{
-                    fontSize: '0.875rem',
-                    color: '#334155',
+                    fontSize: '0.85rem',
+                    color: 'var(--text-muted)',
                     fontWeight: 500,
-                    marginBottom: '20px',
-                    lineHeight: 1.55,
+                    marginBottom: '18px',
+                    lineHeight: 1.5,
                   }}
                 >
                   {item.description}
@@ -266,11 +252,11 @@ const Certifications = () => {
                       key={sIdx}
                       style={{
                         fontSize: '0.75rem',
-                        padding: '3px 10px',
+                        padding: '3px 8px',
                         borderRadius: 'var(--radius-full)',
-                        background: 'rgba(241, 245, 249, 0.9)',
-                        border: '1px solid rgba(203, 213, 225, 0.8)',
-                        color: '#1e293b',
+                        background: 'var(--bg-secondary)',
+                        border: '1px solid var(--border-color)',
+                        color: 'var(--text-main)',
                         fontWeight: 600,
                       }}
                     >

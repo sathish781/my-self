@@ -10,18 +10,16 @@ const sendGmailNotification = async ({ name, email, subject, message }) => {
   const emailPass = process.env.EMAIL_PASS;
   const emailReceiver = process.env.EMAIL_RECEIVER || 'sathishkumar46506@gmail.com';
 
-  if (!emailPass || emailPass === 'YOUR_GMAIL_APP_PASSWORD_HERE') {
-    throw new Error('Gmail App Password (EMAIL_PASS) is not configured in backend/.env.');
+  if (!emailPass || emailPass.trim() === '' || emailPass === 'YOUR_GMAIL_APP_PASSWORD_HERE') {
+    throw new Error('Gmail App Password (EMAIL_PASS) is missing in backend/.env file. Please paste your 16-character Gmail App Password into EMAIL_PASS in backend/.env.');
   }
 
   // Create Nodemailer Transporter for Gmail SMTP
   const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true, // SSL
+    service: 'gmail',
     auth: {
       user: emailUser,
-      pass: emailPass
+      pass: emailPass.replace(/\s+/g, '') // Remove any accidental spaces
     }
   });
 
@@ -38,7 +36,7 @@ const sendGmailNotification = async ({ name, email, subject, message }) => {
         </div>
 
         <p style="font-size: 1rem; color: #334155; margin-bottom: 20px;">
-          A visitor has submitted a new inquiry through your portfolio website:
+          A visitor submitted a new inquiry through your portfolio website:
         </p>
 
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
@@ -84,7 +82,7 @@ const createMessage = async (req, res) => {
   try {
     const { name, email, subject, message, honeypot } = req.body;
 
-    // Honeypot anti-spam check
+    // Anti-spam check
     if (honeypot) {
       return res.status(400).json({
         success: false,
@@ -139,7 +137,7 @@ const createMessage = async (req, res) => {
       console.error('❌ Gmail SMTP Error:', emailError.message);
       return res.status(500).json({
         success: false,
-        message: `Email delivery failed: ${emailError.message}. Please configure EMAIL_PASS in backend/.env.`
+        message: `Email delivery failed: ${emailError.message}`
       });
     }
 

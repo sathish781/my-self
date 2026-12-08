@@ -1,0 +1,30 @@
+name: Continuous Deployment (CD) Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  deploy:
+    name: Production Deployment Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build Application Assets
+        run: |
+          cd frontend
+          npm install
+          npm run build
+
+      - name: Deployment Success Summary
+        run: |
+          echo "✅ Production Build Completed Successfully!"
+          echo "🚀 Ready for deployment to Vercel, Netlify, Render, or Railway."

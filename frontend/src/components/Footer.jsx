@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Heart, Terminal } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Terminal } from 'lucide-react';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -12,11 +12,10 @@ const Footer = () => {
   return (
     <footer
       style={{
-        background: 'rgba(255, 255, 255, 0.45)',
-        backdropFilter: 'blur(20px) saturate(180%)',
-        borderTop: '1px solid rgba(255, 255, 255, 0.6)',
-        paddingTop: '60px',
-        paddingBottom: '40px',
+        background: 'var(--bg-card)',
+        borderTop: '1px solid var(--border-color)',
+        paddingTop: '50px',
+        paddingBottom: '36px',
         position: 'relative',
       }}
     >
@@ -27,8 +26,8 @@ const Footer = () => {
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '30px',
-            marginBottom: '40px',
+            gap: '24px',
+            marginBottom: '32px',
           }}
         >
           {/* Logo & Intro */}
@@ -39,85 +38,85 @@ const Footer = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                marginBottom: '12px',
+                marginBottom: '10px',
               }}
             >
               <div
                 style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '10px',
-                  background: 'linear-gradient(135deg, #4f46e5 0%, #0891b2 100%)',
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '8px',
+                  background: 'var(--text-main)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 4px 12px rgba(79, 70, 229, 0.3)',
+                  color: 'var(--bg-primary)',
                 }}
               >
-                <Terminal size={18} color="#ffffff" />
+                <Terminal size={18} />
               </div>
-              <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
-                Sathish<span style={{ color: '#0891b2' }}>.</span>dev
+              <span style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                Sathish<span style={{ color: 'var(--accent-terracotta)' }}>.</span>dev
               </span>
             </a>
-            <p style={{ color: '#475569', fontSize: '0.9rem', maxWidth: '380px', fontWeight: 500 }}>
-              Full Stack Software Developer crafting scalable backend systems, REST APIs, and modern responsive user interfaces.
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', maxWidth: '380px', fontWeight: 500 }}>
+              Full Stack Software Developer & B.E. Computer Science Engineering Student.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px' }}>
-            <a href="#about" style={{ fontSize: '0.9rem', color: '#334155', fontWeight: 600 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
+            <a href="#about" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               About
             </a>
-            <a href="#skills" style={{ fontSize: '0.9rem', color: '#334155', fontWeight: 600 }}>
+            <a href="#skills" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               Skills
             </a>
-            <a href="#projects" style={{ fontSize: '0.9rem', color: '#334155', fontWeight: 600 }}>
+            <a href="#projects" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               Projects
             </a>
-            <a href="#education" style={{ fontSize: '0.9rem', color: '#334155', fontWeight: 600 }}>
+            <a href="#education" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               Education
             </a>
-            <a href="#certifications" style={{ fontSize: '0.9rem', color: '#334155', fontWeight: 600 }}>
+            <a href="#certifications" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               Certifications
             </a>
-            <a href="#contact" style={{ fontSize: '0.9rem', color: '#334155', fontWeight: 600 }}>
+            <a href="#contact" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               Contact
             </a>
           </div>
 
           {/* Social Links & Back To Top */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <a
               href="https://github.com/sathish781"
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(241, 245, 249, 0.9)',
-                border: '1px solid rgba(203, 213, 225, 0.8)',
+                width: '36px',
+                height: '36px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--bg-secondary)',
+                border: '1px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#0f172a',
+                color: 'var(--text-main)',
               }}
               aria-label="GitHub"
             >
-              <Github size={18} />
+              <Github size={16} />
             </a>
             <a
               href="https://www.linkedin.com/in/sathish-kumar-s-121522400"
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(241, 245, 249, 0.9)',
-                border: '1px solid rgba(203, 213, 225, 0.8)',
+                width: '36px',
+                height: '36px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--bg-secondary)',
+                border: '1px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -125,45 +124,44 @@ const Footer = () => {
               }}
               aria-label="LinkedIn"
             >
-              <Linkedin size={18} />
+              <Linkedin size={16} />
             </a>
             <a
               href="mailto:sathishkumar46506@gmail.com"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(241, 245, 249, 0.9)',
-                border: '1px solid rgba(203, 213, 225, 0.8)',
+                width: '36px',
+                height: '36px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--bg-secondary)',
+                border: '1px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#4f46e5',
+                color: 'var(--primary)',
               }}
               aria-label="Email"
             >
-              <Mail size={18} />
+              <Mail size={16} />
             </a>
 
             {/* Back to Top Button */}
             <button
               onClick={scrollToTop}
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #0891b2 100%)',
+                width: '36px',
+                height: '36px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--text-main)',
                 border: 'none',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#ffffff',
+                color: 'var(--bg-primary)',
                 cursor: 'pointer',
-                boxShadow: '0 4px 12px rgba(79, 70, 229, 0.3)',
               }}
               title="Back to top"
             >
-              <ArrowUp size={18} />
+              <ArrowUp size={16} />
             </button>
           </div>
         </div>
@@ -171,22 +169,20 @@ const Footer = () => {
         {/* Divider & Copyright */}
         <div
           style={{
-            borderTop: '1px solid rgba(226, 232, 240, 0.8)',
-            paddingTop: '24px',
+            borderTop: '1px solid var(--border-color)',
+            paddingTop: '20px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '16px',
-            fontSize: '0.85rem',
-            color: '#64748b',
+            gap: '12px',
+            fontSize: '0.825rem',
+            color: 'var(--text-dim)',
             fontWeight: 500,
           }}
         >
           <div>© {new Date().getFullYear()} Sathish Kumar S. All rights reserved.</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            Built with React, Express, Node.js & MongoDB
-          </div>
+          <div>Built with React, Express, Node.js & MongoDB</div>
         </div>
       </div>
     </footer>

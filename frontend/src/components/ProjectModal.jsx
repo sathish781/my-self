@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ExternalLink, Github, CheckCircle, Star, Heart, Layers, Cpu, Server } from 'lucide-react';
+import { X, ExternalLink, Github, CheckCircle2, Star, Heart, Layers, Cpu, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 const ProjectModal = ({ project, onClose, onLike, likesCount }) => {
   if (!project) return null;
@@ -10,28 +10,27 @@ const ProjectModal = ({ project, onClose, onLike, likesCount }) => {
         position: 'fixed',
         inset: 0,
         zIndex: 10000,
-        background: 'rgba(15, 23, 42, 0.65)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
+        background: 'rgba(24, 26, 21, 0.7)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '24px',
-        animation: 'fadeIn 0.25s ease',
+        padding: '20px',
       }}
       onClick={onClose}
     >
       <div
         className="glass-card"
         style={{
-          width: '720px',
+          width: '740px',
           maxWidth: '100%',
           maxHeight: '90vh',
           overflowY: 'auto',
-          padding: '36px',
-          borderRadius: '28px',
-          background: 'rgba(255, 255, 255, 0.95)',
-          boxShadow: '0 25px 60px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.9)',
+          padding: 'clamp(24px, 4vw, 36px)',
+          borderRadius: '24px',
+          background: 'var(--bg-card)',
+          boxShadow: 'var(--shadow-lg)',
           position: 'relative',
         }}
         onClick={(e) => e.stopPropagation()}
@@ -46,25 +45,24 @@ const ProjectModal = ({ project, onClose, onLike, likesCount }) => {
             width: '36px',
             height: '36px',
             borderRadius: '50%',
-            background: 'rgba(241, 245, 249, 0.9)',
-            border: '1px solid rgba(203, 213, 225, 0.8)',
+            background: 'var(--bg-secondary)',
+            border: '1px solid var(--border-color)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: '#334155',
-            transition: 'all 0.2s ease',
+            color: 'var(--text-main)',
           }}
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
         {/* Category Header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
           <span
             style={{
-              fontSize: '0.825rem',
-              color: '#0891b2',
+              fontSize: '0.8rem',
+              color: 'var(--accent-terracotta)',
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '1px',
@@ -75,38 +73,59 @@ const ProjectModal = ({ project, onClose, onLike, likesCount }) => {
           {project.featured && (
             <span
               style={{
-                background: 'rgba(79, 70, 229, 0.1)',
-                color: '#4f46e5',
+                background: 'var(--accent-green-light)',
+                color: 'var(--accent-green)',
                 fontSize: '0.75rem',
                 fontWeight: 700,
                 padding: '2px 10px',
-                borderRadius: '9999px',
+                borderRadius: 'var(--radius-full)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
               }}
             >
-              <Star size={12} fill="#4f46e5" /> Featured
+              <Star size={12} fill="currentColor" /> Featured Work
             </span>
           )}
         </div>
 
         {/* Title */}
-        <h2 style={{ fontSize: '2rem', color: '#0f172a', fontWeight: 900, marginBottom: '16px' }}>
+        <h2 style={{ fontSize: '1.8rem', color: 'var(--text-main)', fontWeight: 800, marginBottom: '14px' }}>
           {project.title}
         </h2>
 
-        {/* Overview Description */}
-        <p style={{ color: '#334155', fontSize: '1.05rem', lineHeight: 1.7, fontWeight: 500, marginBottom: '28px' }}>
+        {/* Overview */}
+        <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, marginBottom: '24px' }}>
           {project.description}
         </p>
 
-        {/* Key Features & Architecture Highlights */}
-        <div style={{ marginBottom: '28px' }}>
-          <h4 style={{ fontSize: '1.1rem', color: '#0f172a', fontWeight: 800, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Layers size={18} color="#4f46e5" /> Key Technical Highlights:
+        {/* Problem Statement & Solution Grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+          <div style={{ background: 'var(--bg-secondary)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+            <h4 style={{ fontSize: '0.95rem', color: 'var(--accent-terracotta)', fontWeight: 700, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <AlertTriangle size={16} /> Problem Statement:
+            </h4>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+              {project.problem || 'Standard tools lacked real-time integration and user-friendly interface for seamless decision making.'}
+            </p>
+          </div>
+
+          <div style={{ background: 'var(--bg-secondary)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+            <h4 style={{ fontSize: '0.95rem', color: 'var(--accent-green)', fontWeight: 700, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <ShieldCheck size={16} /> Technical Solution:
+            </h4>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+              {project.solution || 'Built an end-to-end full-stack application with real-time mapping, REST APIs, and database orchestration.'}
+            </p>
+          </div>
+        </div>
+
+        {/* Key Features */}
+        <div style={{ marginBottom: '24px' }}>
+          <h4 style={{ fontSize: '1.05rem', color: 'var(--text-main)', fontWeight: 700, marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Layers size={18} color="var(--accent-green)" /> Key Technical Features:
           </h4>
-          <div style={{ display: 'grid', gap: '10px' }}>
+          <div style={{ display: 'grid', gap: '8px' }}>
             {project.highlights.map((item, idx) => (
               <div
                 key={idx}
@@ -114,36 +133,36 @@ const ProjectModal = ({ project, onClose, onLike, likesCount }) => {
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '10px',
-                  background: 'rgba(248, 250, 252, 0.9)',
-                  padding: '12px 16px',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(226, 232, 240, 0.9)',
+                  background: 'var(--bg-secondary)',
+                  padding: '10px 14px',
+                  borderRadius: '10px',
+                  border: '1px solid var(--border-color)',
                 }}
               >
-                <CheckCircle size={18} color="#059669" style={{ marginTop: '2px', flexShrink: 0 }} />
-                <span style={{ fontSize: '0.925rem', color: '#1e293b', fontWeight: 600 }}>{item}</span>
+                <CheckCircle2 size={16} color="var(--accent-green)" style={{ marginTop: '2px', flexShrink: 0 }} />
+                <span style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600 }}>{item}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Tech Stack Pills */}
-        <div style={{ marginBottom: '32px' }}>
-          <h4 style={{ fontSize: '1.1rem', color: '#0f172a', fontWeight: 800, marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Cpu size={18} color="#0891b2" /> Tech Stack Used:
+        <div style={{ marginBottom: '28px' }}>
+          <h4 style={{ fontSize: '1.05rem', color: 'var(--text-main)', fontWeight: 700, marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Cpu size={18} color="var(--accent-terracotta)" /> Technologies Used:
           </h4>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {project.tags.map((tag, tIdx) => (
               <span
                 key={tIdx}
                 style={{
-                  padding: '6px 14px',
-                  background: 'rgba(241, 245, 249, 0.9)',
-                  border: '1px solid rgba(203, 213, 225, 0.9)',
-                  borderRadius: '8px',
-                  fontSize: '0.85rem',
-                  color: '#0f172a',
-                  fontWeight: 700,
+                  padding: '5px 12px',
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: '6px',
+                  fontSize: '0.8rem',
+                  color: 'var(--text-main)',
+                  fontWeight: 600,
                   fontFamily: 'var(--font-mono)',
                 }}
               >
@@ -154,25 +173,25 @@ const ProjectModal = ({ project, onClose, onLike, likesCount }) => {
         </div>
 
         {/* Action Buttons */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', gap: '12px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', gap: '10px' }}>
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-secondary"
-              style={{ padding: '12px 24px' }}
+              style={{ padding: '10px 20px' }}
             >
-              <Github size={18} /> View Repository
+              <Github size={16} /> Repository
             </a>
             <a
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
-              style={{ padding: '12px 24px' }}
+              style={{ padding: '10px 20px' }}
             >
-              <ExternalLink size={18} /> Live Preview
+              <ExternalLink size={16} /> Live Demo
             </a>
           </div>
 
@@ -181,19 +200,18 @@ const ProjectModal = ({ project, onClose, onLike, likesCount }) => {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              borderRadius: '9999px',
-              background: 'rgba(244, 63, 94, 0.1)',
-              border: '1px solid rgba(244, 63, 94, 0.3)',
-              color: '#e11d48',
-              fontWeight: 800,
-              fontSize: '0.9rem',
+              gap: '6px',
+              padding: '8px 16px',
+              borderRadius: 'var(--radius-full)',
+              background: 'var(--accent-terracotta-light)',
+              border: '1px solid var(--border-color)',
+              color: 'var(--accent-terracotta)',
+              fontWeight: 700,
+              fontSize: '0.875rem',
               cursor: 'pointer',
-              transition: 'all 0.2s ease',
             }}
           >
-            <Heart size={18} fill="#e11d48" /> {likesCount || 0} Likes
+            <Heart size={16} fill="currentColor" /> {likesCount || 0} Likes
           </button>
         </div>
       </div>

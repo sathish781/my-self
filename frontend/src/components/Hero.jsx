@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Github, Linkedin, Mail, FileText, Sparkles, Code, CheckCircle, Award, Cpu, FolderGit2, GraduationCap } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Mail, Cpu, FolderGit2, GraduationCap, Award } from 'lucide-react';
+import sathishPhoto from '../assets/sathish-profile.jpg';
 
 const PHRASES = [
   "CSE STUDENT",
   "FULL STACK DEVELOPER",
   "WEB DEVELOPER",
   "AI & ML ENTHUSIAST",
-  "SOFTWARE DEVELOPER"
+  "SOFTWARE DEVELOPER",
+  "UI & UX DEVELOPER"
 ];
 
 const TypewriterText = () => {
@@ -18,9 +20,9 @@ const TypewriterText = () => {
     let timer;
     const currentPhrase = PHRASES[textIndex];
 
-    const typingSpeed = 100;   // 80-120ms per character
-    const deletingSpeed = 60;  // 50-80ms per character
-    const pauseTime = 1500;    // ~1.5s pause after phrase completion
+    const typingSpeed = 85;
+    const deletingSpeed = 45;
+    const pauseTime = 1600;
 
     if (!isDeleting) {
       if (displayedText.length < currentPhrase.length) {
@@ -59,61 +61,24 @@ const Hero = () => {
     <section
       id="hero"
       style={{
-        minHeight: '100vh',
+        minHeight: '85vh',
         display: 'flex',
         alignItems: 'center',
-        paddingTop: '120px',
-        paddingBottom: '60px',
+        paddingTop: 'clamp(90px, 12vw, 120px)',
+        paddingBottom: '40px',
         position: 'relative',
-        overflow: 'hidden',
       }}
     >
-      {/* Background Decorative Glow Spheres */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '15%',
-          left: '8%',
-          width: '380px',
-          height: '380px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(0,0,0,0) 70%)',
-          pointerEvents: 'none',
-          filter: 'blur(45px)',
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '10%',
-          right: '8%',
-          width: '420px',
-          height: '420px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(0,0,0,0) 70%)',
-          pointerEvents: 'none',
-          filter: 'blur(45px)',
-        }}
-      />
-
       <div className="section-container" style={{ width: '100%' }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '50px',
-            alignItems: 'center',
-          }}
-        >
-          {/* Left Column - Intro Text */}
-          <div>
+        <div className="hero-grid-layout">
+          {/* Left Column - Introduction Text */}
+          <div className="hero-text-content">
             <div
               style={{
-                fontSize: '1.25rem',
-                fontWeight: 700,
-                color: '#4f46e5',
-                marginBottom: '8px',
-                letterSpacing: '0.01em',
+                fontSize: 'clamp(1rem, 2vw, 1.15rem)',
+                fontWeight: 600,
+                color: 'var(--accent-terracotta)',
+                marginBottom: '6px',
               }}
             >
               Hi, I'm
@@ -121,366 +86,309 @@ const Hero = () => {
 
             <h1
               style={{
-                fontSize: 'clamp(2.8rem, 5.5vw, 4.2rem)',
-                fontWeight: 900,
-                lineHeight: 1.1,
-                marginBottom: '14px',
-                letterSpacing: '-0.025em',
-                color: '#0f172a',
+                fontSize: 'clamp(2.4rem, 5vw, 3.8rem)',
+                fontWeight: 800,
+                lineHeight: 1.15,
+                marginBottom: '8px',
+                letterSpacing: '-0.02em',
+                color: 'var(--text-main)',
               }}
             >
-              <span className="gradient-text">Sathish Kumar S</span>
+              Sathish Kumar S
             </h1>
 
             <TypewriterText />
 
-
             <p
               style={{
-                fontSize: '1.1rem',
-                color: '#334155',
-                marginBottom: '32px',
-                maxWidth: '580px',
-                lineHeight: 1.65,
+                fontSize: 'clamp(0.975rem, 2vw, 1.075rem)',
+                color: 'var(--text-muted)',
+                marginBottom: '28px',
+                maxWidth: '560px',
+                lineHeight: 1.6,
                 fontWeight: 500,
               }}
             >
-              Passionate about building modern web applications and exploring AI powered solutions.
+              I build modern web applications and practical digital solutions using modern technologies.
             </p>
 
-            {/* Action Buttons */}
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '16px',
-                marginBottom: '40px',
-              }}
-            >
-              <a
-                href="#projects"
-                className="btn btn-primary"
-                style={{
-                  background: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
-                  boxShadow: '0 8px 25px rgba(236, 72, 153, 0.35)',
-                  padding: '14px 32px',
-                  borderRadius: '9999px',
-                  fontSize: '1rem',
-                }}
-              >
-                View Projects
+            {/* Responsive Action Buttons */}
+            <div className="hero-buttons-wrapper">
+              <a href="#projects" className="btn btn-primary hero-btn">
+                View Projects <ArrowRight size={16} />
               </a>
               <a
                 href="/Sathish_Kumar_S_Resume.pdf"
                 download="Sathish_Kumar_S_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.4)',
-                  backdropFilter: 'blur(16px)',
-                  border: '1.5px solid rgba(255, 255, 255, 0.8)',
-                  boxShadow: '0 8px 20px rgba(15, 23, 42, 0.06)',
-                  padding: '14px 30px',
-                  borderRadius: '9999px',
-                  fontSize: '1rem',
-                  color: '#0f172a',
-                }}
+                className="btn btn-secondary hero-btn"
               >
                 Download Resume
               </a>
+              <a href="#contact" className="btn btn-outline hero-btn">
+                Get In Touch
+              </a>
             </div>
 
-            {/* Social Links & Quick Info */}
+            {/* Social Links */}
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '20px',
-                paddingTop: '20px',
-                borderTop: '1px solid rgba(226, 232, 240, 0.8)',
+                gap: '14px',
+                paddingTop: '18px',
+                borderTop: '1px solid var(--border-color)',
               }}
             >
-              <span style={{ fontSize: '0.9rem', color: '#64748b', fontWeight: 600 }}>Connect with me:</span>
-              <div style={{ display: 'flex', gap: '12px' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)', fontWeight: 600 }}>Connect with me:</span>
+              <div style={{ display: 'flex', gap: '10px' }}>
                 <a
                   href="https://github.com/sathish781"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    border: '1px solid rgba(203, 213, 225, 0.8)',
-                    boxShadow: '0 4px 12px rgba(15, 23, 42, 0.05)',
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--border-color)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#0f172a',
-                    transition: 'all 0.2s ease',
+                    color: 'var(--text-main)',
                   }}
                   title="GitHub Profile"
+                  aria-label="GitHub Profile"
                 >
-                  <Github size={20} />
+                  <Github size={18} />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/sathish-kumar-s-121522400"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    border: '1px solid rgba(203, 213, 225, 0.8)',
-                    boxShadow: '0 4px 12px rgba(15, 23, 42, 0.05)',
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--border-color)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     color: '#0284c7',
-                    transition: 'all 0.2s ease',
                   }}
                   title="LinkedIn Profile"
+                  aria-label="LinkedIn Profile"
                 >
-                  <Linkedin size={20} />
+                  <Linkedin size={18} />
                 </a>
                 <a
                   href="mailto:sathishkumar46506@gmail.com"
                   style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    border: '1px solid rgba(203, 213, 225, 0.8)',
-                    boxShadow: '0 4px 12px rgba(15, 23, 42, 0.05)',
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--border-color)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#4f46e5',
-                    transition: 'all 0.2s ease',
+                    color: 'var(--accent-terracotta)',
                   }}
                   title="Send Email"
+                  aria-label="Send Email"
                 >
-                  <Mail size={20} />
+                  <Mail size={18} />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right Column - Design 6 Modern Glassmorphism Photo Frame */}
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              position: 'relative',
-            }}
-          >
-            <div className="hero-glass-photo-card">
-              {/* Circular Avatar Container */}
-              <div className="hero-avatar-glow-wrapper">
+          {/* Right Column - Hero Profile Card with Sathish's Actual Photo */}
+          <div className="hero-photo-wrapper">
+            <div className="hero-portrait-card">
+              {/* Photo Frame Container */}
+              <div className="hero-portrait-frame">
                 <img
-                  src="/profile.jpg"
-                  alt="Sathish Kumar S"
-                  className="hero-avatar-image"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    if (e.target.nextSibling) {
-                      e.target.nextSibling.style.display = 'flex';
-                    }
-                  }}
+                  src={sathishPhoto}
+                  alt="Sathish Kumar - Full Stack Developer"
+                  className="profile-image"
                 />
-                <div className="hero-avatar-fallback" style={{ display: 'none' }}>
-                  SK
-                </div>
               </div>
 
-              {/* Status Divider Line with LED indicator */}
-              <div className="hero-status-divider">
-                <div className="hero-status-dot-center"></div>
-              </div>
+              {/* Title & Role */}
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '14px', marginBottom: '2px', textAlign: 'center' }}>
+                Sathish Kumar S
+              </h3>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600, marginBottom: '12px', textAlign: 'center' }}>
+                Full Stack Developer & CSE Student
+              </p>
 
-              {/* Status Text */}
-              <div className="hero-status-text-content">
-                <div
-                  style={{
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    color: '#64748b',
-                    marginBottom: '2px',
-                  }}
-                >
-                  Open to
-                </div>
-                <div className="hero-status-label">
-                  Internships & Opportunities
-                </div>
+              {/* Status Badge */}
+              <div className="hero-status-badge">
+                <span className="hero-status-pulse-dot"></span>
+                <span>Open to Internships & Opportunities</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Hero Quick Stats - 4 Glass Cards Grid matching screenshot */}
+        {/* Hero Quick Stats */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '20px',
-            marginTop: '65px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gap: '16px',
+            marginTop: '44px',
           }}
         >
-          {/* Card 1: Projects */}
-          <div
-            className="glass-card"
-            style={{
-              padding: '24px 20px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              borderRadius: '24px',
-            }}
-          >
-            <div
-              style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '14px',
-                background: 'rgba(147, 51, 234, 0.12)',
-                border: '1px solid rgba(147, 51, 234, 0.25)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#9333ea',
-                marginBottom: '12px',
-              }}
-            >
-              <FolderGit2 size={24} />
+          {/* Projects */}
+          <div className="glass-card" style={{ padding: '18px', textAlign: 'center' }}>
+            <div style={{ color: 'var(--accent-terracotta)', marginBottom: '6px', display: 'flex', justifyContent: 'center' }}>
+              <FolderGit2 size={20} />
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '2px' }}>
-              Projects
-            </div>
-            <div style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 600 }}>
-              4+ Completed
-            </div>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>Projects</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>4+ Completed</div>
           </div>
 
-          {/* Card 2: Skills */}
-          <div
-            className="glass-card"
-            style={{
-              padding: '24px 20px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              borderRadius: '24px',
-            }}
-          >
-            <div
-              style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '14px',
-                background: 'rgba(8, 145, 178, 0.12)',
-                border: '1px solid rgba(8, 145, 178, 0.25)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#0891b2',
-                marginBottom: '12px',
-              }}
-            >
-              <Cpu size={24} />
+          {/* Skills */}
+          <div className="glass-card" style={{ padding: '18px', textAlign: 'center' }}>
+            <div style={{ color: 'var(--accent-green)', marginBottom: '6px', display: 'flex', justifyContent: 'center' }}>
+              <Cpu size={20} />
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '2px' }}>
-              Skills
-            </div>
-            <div style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 600 }}>
-              10+ Technologies
-            </div>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>Skills</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>10+ Technologies</div>
           </div>
 
-          {/* Card 3: Certifications */}
-          <div
-            className="glass-card"
-            style={{
-              padding: '24px 20px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              borderRadius: '24px',
-            }}
-          >
-            <div
-              style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '14px',
-                background: 'rgba(239, 68, 68, 0.12)',
-                border: '1px solid rgba(239, 68, 68, 0.25)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#ef4444',
-                marginBottom: '12px',
-              }}
-            >
-              <Award size={24} />
+          {/* Certifications */}
+          <div className="glass-card" style={{ padding: '18px', textAlign: 'center' }}>
+            <div style={{ color: 'var(--accent-terracotta)', marginBottom: '6px', display: 'flex', justifyContent: 'center' }}>
+              <Award size={20} />
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '2px' }}>
-              Certifications
-            </div>
-            <div style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 600 }}>
-              3+ Achievements
-            </div>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>Certifications</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>3+ Credentials</div>
           </div>
 
-          {/* Card 4: Education */}
-          <div
-            className="glass-card"
-            style={{
-              padding: '24px 20px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              borderRadius: '24px',
-            }}
-          >
-            <div
-              style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '14px',
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.25)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#10b981',
-                marginBottom: '12px',
-              }}
-            >
-              <GraduationCap size={24} />
+          {/* Education */}
+          <div className="glass-card" style={{ padding: '18px', textAlign: 'center' }}>
+            <div style={{ color: 'var(--accent-green)', marginBottom: '6px', display: 'flex', justifyContent: 'center' }}>
+              <GraduationCap size={20} />
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '2px' }}>
-              Education
-            </div>
-            <div style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 600 }}>
-              B.E. CSE Student
-            </div>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>Education</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>B.E. CSE Student</div>
           </div>
         </div>
       </div>
+
+      <style>{`
+        .hero-grid-layout {
+          display: grid;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 40px;
+          align-items: center;
+        }
+
+        .hero-buttons-wrapper {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-bottom: 28px;
+        }
+
+        .hero-photo-wrapper {
+          display: flex;
+          justify-content: flex-end;
+        }
+
+        .hero-portrait-card {
+          position: relative;
+          width: 320px;
+          max-width: 100%;
+          background: var(--bg-card);
+          border: 1px solid var(--border-color);
+          border-radius: 20px;
+          padding: 12px;
+          box-shadow: var(--shadow-md);
+          transition: var(--transition-normal);
+        }
+
+        .hero-portrait-card:hover {
+          border-color: var(--border-highlight);
+          transform: translateY(-4px);
+          box-shadow: var(--shadow-lg);
+        }
+
+        .hero-portrait-frame {
+          width: 100%;
+          height: 360px;
+          border-radius: 14px;
+          overflow: hidden;
+          background: var(--bg-secondary);
+        }
+
+        .profile-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center top;
+          display: block;
+          border-radius: 14px;
+        }
+
+        .hero-status-badge {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          margin-top: 12px;
+          padding: 8px 12px;
+          background: var(--bg-secondary);
+          border: 1px solid var(--border-color);
+          border-radius: var(--radius-full);
+          font-size: 0.825rem;
+          font-weight: 700;
+          color: var(--text-main);
+        }
+
+        .hero-status-pulse-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: var(--accent-green);
+          box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        @media (max-width: 992px) {
+          .hero-grid-layout {
+            grid-template-columns: 1fr;
+            text-align: left;
+          }
+          .hero-photo-wrapper {
+            justify-content: center;
+            margin-top: 10px;
+          }
+          .hero-portrait-card {
+            width: 100%;
+            max-width: 300px;
+          }
+          .hero-portrait-frame {
+            height: 340px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .hero-buttons-wrapper {
+            flex-direction: column;
+            width: 100%;
+          }
+          .hero-btn {
+            width: 100%;
+          }
+        }
+      `}</style>
     </section>
   );
 };
 
 export default Hero;
-

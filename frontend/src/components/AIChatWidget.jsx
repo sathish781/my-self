@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Bot, Sparkles, User, RefreshCw, ChevronDown } from 'lucide-react';
+import { MessageSquare, X, Send, Bot, Sparkles, RefreshCw } from 'lucide-react';
 
 const AIChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "👋 Hi! I'm **Sathish's AI Assistant**. Ask me anything about Sathish's software projects, technical skills, B.E. CSE education, or contact details!",
+      text: "👋 Hi! I'm **Sathish's AI Assistant**. Ask me anything about Sathish's software projects, technical skills, B.E. CSE education, or contact options!",
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -94,12 +94,11 @@ const AIChatWidget = () => {
   };
 
   const renderFormattedText = (text) => {
-    // Basic Markdown conversion for bold, list items, and links
     const lines = text.split('\n');
     return lines.map((line, i) => {
       let formattedLine = line
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#4f46e5; text-decoration:underline;">$1</a>');
+        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--accent-terracotta); text-decoration:underline;">$1</a>');
 
       return (
         <div key={i} dangerouslySetInnerHTML={{ __html: formattedLine }} style={{ marginBottom: i < lines.length - 1 ? '4px' : '0' }} />
@@ -108,129 +107,55 @@ const AIChatWidget = () => {
   };
 
   return (
-    <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 9999 }}>
-      {/* Floating Toggle Button */}
+    <div className="ai-chat-root-wrapper">
+      {/* Compact Mobile-Safe Floating Launcher Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="ai-chat-launcher"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            padding: '12px 20px',
-            borderRadius: '9999px',
-            background: 'linear-gradient(135deg, #4f46e5 0%, #0891b2 100%)',
-            color: '#ffffff',
-            border: 'none',
-            boxShadow: '0 8px 30px rgba(79, 70, 229, 0.4)',
-            cursor: 'pointer',
-            fontWeight: 700,
-            fontSize: '0.92rem',
-            transition: 'all 0.3s ease',
-          }}
+          className="ai-chat-launcher-btn"
+          title="Ask Sathish AI"
+          aria-label="Open Ask Sathish AI chatbot"
         >
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-            <Bot size={22} />
-            <Sparkles size={12} style={{ position: 'absolute', top: '-4px', right: '-6px', color: '#fef08a' }} />
+            <Bot size={20} />
+            <Sparkles size={10} style={{ position: 'absolute', top: '-3px', right: '-5px', color: '#fef08a' }} />
           </div>
-          <span>Ask Sathish AI</span>
-          <span
-            style={{
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              background: '#10b981',
-              boxShadow: '0 0 8px #10b981'
-            }}
-          />
+          <span className="ai-launcher-label">Ask Sathish AI</span>
+          <span className="ai-launcher-pulse" />
         </button>
       )}
 
       {/* Chat Window Drawer */}
       {isOpen && (
-        <div
-          className="ai-chat-window glass-card"
-          style={{
-            width: '380px',
-            maxWidth: 'calc(100vw - 32px)',
-            height: '520px',
-            maxHeight: 'calc(100vh - 100px)',
-            display: 'flex',
-            flexDirection: 'column',
-            padding: 0,
-            borderRadius: '24px',
-            boxShadow: '0 20px 50px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.8)',
-            overflow: 'hidden',
-          }}
-        >
+        <div className="ai-chat-window-drawer glass-card">
           {/* Header */}
-          <div
-            style={{
-              padding: '16px 20px',
-              background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.95), rgba(8, 145, 178, 0.95))',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
+          <div className="ai-chat-header">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '10px',
-                  background: 'rgba(255, 255, 255, 0.2)',
-                  backdropFilter: 'blur(10px)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Bot size={20} color="#ffffff" />
+              <div className="ai-chat-avatar-icon">
+                <Bot size={18} color="#ffffff" />
               </div>
               <div>
-                <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
                   Sathish AI Assistant
                 </h4>
-                <div style={{ fontSize: '0.75rem', opacity: 0.9, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontSize: '0.725rem', opacity: 0.9, display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#34d399' }} />
-                  Online & Ready to Help
+                  Online
                 </div>
               </div>
             </div>
 
             <button
               onClick={() => setIsOpen(false)}
-              style={{
-                background: 'rgba(255, 255, 255, 0.2)',
-                border: 'none',
-                color: '#ffffff',
-                borderRadius: '8px',
-                padding: '6px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
+              className="ai-chat-close-btn"
+              aria-label="Close AI Chat"
             >
-              <X size={18} />
+              <X size={16} />
             </button>
           </div>
 
           {/* Messages Feed */}
-          <div
-            style={{
-              flex: 1,
-              padding: '16px',
-              overflowY: 'auto',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              background: 'rgba(248, 250, 252, 0.65)',
-            }}
-          >
+          <div className="ai-chat-messages-container">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
@@ -243,39 +168,28 @@ const AIChatWidget = () => {
                 <div
                   style={{
                     maxWidth: '85%',
-                    padding: '12px 16px',
-                    borderRadius: msg.sender === 'user' ? '18px 18px 2px 18px' : '18px 18px 18px 2px',
-                    background: msg.sender === 'user'
-                      ? 'linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)'
-                      : '#ffffff',
-                    color: msg.sender === 'user' ? '#ffffff' : '#0f172a',
-                    fontSize: '0.9rem',
+                    padding: '10px 14px',
+                    borderRadius: msg.sender === 'user' ? '16px 16px 2px 16px' : '16px 16px 16px 2px',
+                    background: msg.sender === 'user' ? 'var(--text-main)' : 'var(--bg-card)',
+                    color: msg.sender === 'user' ? 'var(--bg-primary)' : 'var(--text-main)',
+                    fontSize: '0.875rem',
                     fontWeight: 500,
                     lineHeight: 1.5,
-                    boxShadow: msg.sender === 'user'
-                      ? '0 4px 14px rgba(79, 70, 229, 0.25)'
-                      : '0 2px 10px rgba(15, 23, 42, 0.05)',
-                    border: msg.sender === 'bot' ? '1px solid rgba(226, 232, 240, 0.8)' : 'none',
+                    border: msg.sender === 'bot' ? '1px solid var(--border-color)' : 'none',
+                    boxShadow: 'var(--shadow-sm)',
                   }}
                 >
                   {renderFormattedText(msg.text)}
                 </div>
-                <span
-                  style={{
-                    fontSize: '0.7rem',
-                    color: '#64748b',
-                    marginTop: '4px',
-                    padding: '0 4px',
-                  }}
-                >
+                <span style={{ fontSize: '0.675rem', color: 'var(--text-dim)', marginTop: '3px', padding: '0 4px' }}>
                   {msg.time}
                 </span>
               </div>
             ))}
 
             {loading && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#4f46e5', fontSize: '0.85rem', fontWeight: 600, padding: '8px' }}>
-                <RefreshCw size={14} className="animate-spin" /> Sathish AI is thinking...
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-terracotta)', fontSize: '0.8rem', fontWeight: 600, padding: '6px' }}>
+                <RefreshCw size={13} className="animate-spin" /> Thinking...
               </div>
             )}
 
@@ -283,34 +197,13 @@ const AIChatWidget = () => {
           </div>
 
           {/* Quick Prompts Bar */}
-          <div
-            style={{
-              padding: '8px 12px',
-              background: '#ffffff',
-              borderTop: '1px solid rgba(226, 232, 240, 0.8)',
-              display: 'flex',
-              gap: '6px',
-              overflowX: 'auto',
-              scrollbarWidth: 'none',
-            }}
-          >
+          <div className="ai-chat-prompts-bar">
             {quickPrompts.map((prompt, pIdx) => (
               <button
                 key={pIdx}
                 onClick={() => handleSend(prompt)}
                 disabled={loading}
-                style={{
-                  whiteSpace: 'nowrap',
-                  padding: '5px 12px',
-                  borderRadius: '9999px',
-                  background: 'rgba(241, 245, 249, 0.9)',
-                  border: '1px solid rgba(203, 213, 225, 0.8)',
-                  fontSize: '0.75rem',
-                  color: '#4f46e5',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  flexShrink: 0,
-                }}
+                className="ai-chat-prompt-pill"
               >
                 {prompt}
               </button>
@@ -323,14 +216,7 @@ const AIChatWidget = () => {
               e.preventDefault();
               handleSend();
             }}
-            style={{
-              padding: '12px 16px',
-              background: '#ffffff',
-              borderTop: '1px solid rgba(226, 232, 240, 0.8)',
-              display: 'flex',
-              gap: '8px',
-              alignItems: 'center',
-            }}
+            className="ai-chat-input-form"
           >
             <input
               type="text"
@@ -338,39 +224,181 @@ const AIChatWidget = () => {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about Sathish..."
               disabled={loading}
-              style={{
-                flex: 1,
-                padding: '10px 14px',
-                borderRadius: '12px',
-                border: '1px solid rgba(203, 213, 225, 0.8)',
-                fontSize: '0.9rem',
-                outline: 'none',
-                color: '#0f172a',
-                background: '#f8fafc',
-              }}
+              className="ai-chat-text-input"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #0891b2 100%)',
-                color: '#ffffff',
-                border: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: loading || !input.trim() ? 'not-allowed' : 'pointer',
-                opacity: loading || !input.trim() ? 0.6 : 1,
-              }}
+              className="ai-chat-send-btn"
             >
-              <Send size={16} />
+              <Send size={15} />
             </button>
           </form>
         </div>
       )}
+
+      <style>{`
+        .ai-chat-root-wrapper {
+          position: fixed;
+          bottom: clamp(14px, 3vw, 24px);
+          right: clamp(14px, 3vw, 24px);
+          z-index: 999;
+        }
+
+        .ai-chat-launcher-btn {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 16px;
+          border-radius: var(--radius-full);
+          background: var(--text-main);
+          color: var(--bg-primary);
+          border: 1px solid var(--border-color);
+          boxShadow: var(--shadow-md);
+          cursor: pointer;
+          font-weight: 700;
+          font-size: 0.85rem;
+          transition: all 0.2s ease;
+        }
+
+        .ai-chat-launcher-btn:hover {
+          transform: translateY(-2px);
+          background: var(--accent-terracotta);
+          color: #ffffff;
+        }
+
+        .ai-launcher-pulse {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--accent-green);
+          box-shadow: 0 0 6px var(--accent-green);
+        }
+
+        .ai-chat-window-drawer {
+          width: 360px;
+          max-width: calc(100vw - 28px);
+          height: 490px;
+          max-height: calc(100vh - 90px);
+          display: flex;
+          flex-direction: column;
+          padding: 0 !important;
+          border-radius: 20px !important;
+          box-shadow: var(--shadow-lg) !important;
+          overflow: hidden;
+          background: var(--bg-card) !important;
+        }
+
+        .ai-chat-header {
+          padding: 14px 16px;
+          background: var(--text-main);
+          color: var(--bg-primary);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .ai-chat-avatar-icon {
+          width: 32px;
+          height: 32px;
+          border-radius: 8px;
+          background: rgba(255, 255, 255, 0.15);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .ai-chat-close-btn {
+          background: rgba(255, 255, 255, 0.15);
+          border: none;
+          color: #ffffff;
+          border-radius: 6px;
+          padding: 5px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .ai-chat-messages-container {
+          flex: 1;
+          padding: 14px;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          background: var(--bg-primary);
+        }
+
+        .ai-chat-prompts-bar {
+          padding: 6px 10px;
+          background: var(--bg-card);
+          border-top: 1px solid var(--border-color);
+          display: flex;
+          gap: 6px;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+
+        .ai-chat-prompt-pill {
+          white-space: nowrap;
+          padding: 4px 10px;
+          border-radius: var(--radius-full);
+          background: var(--bg-secondary);
+          border: 1px solid var(--border-color);
+          font-size: 0.725rem;
+          color: var(--accent-terracotta);
+          font-weight: 600;
+          cursor: pointer;
+          flex-shrink: 0;
+        }
+
+        .ai-chat-input-form {
+          padding: 10px 12px;
+          background: var(--bg-card);
+          border-top: 1px solid var(--border-color);
+          display: flex;
+          gap: 6px;
+          align-items: center;
+        }
+
+        .ai-chat-text-input {
+          flex: 1;
+          padding: 8px 12px;
+          border-radius: 10px;
+          border: 1px solid var(--border-color);
+          font-size: 0.85rem;
+          outline: none;
+          color: var(--text-main);
+          background: var(--bg-primary);
+        }
+
+        .ai-chat-send-btn {
+          width: 34px;
+          height: 34px;
+          border-radius: 10px;
+          background: var(--text-main);
+          color: var(--bg-primary);
+          border: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+          .ai-launcher-label {
+            display: none;
+          }
+          .ai-chat-launcher-btn {
+            padding: 10px;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            justify-content: center;
+          }
+        }
+      `}</style>
     </div>
   );
 };
