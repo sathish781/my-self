@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Github, Linkedin, Mail, Cpu, FolderGit2, GraduationCap, Award } from 'lucide-react';
-import sathishPhoto from '../assets/sathish-profile.jpg';
 
 const PHRASES = [
   "CSE STUDENT",
@@ -211,7 +210,7 @@ const Hero = () => {
               {/* Photo Frame Container */}
               <div className="hero-portrait-frame">
                 <img
-                  src={sathishPhoto}
+                  src="/images/sathish-profile.jpg"
                   alt="Sathish Kumar - Full Stack Developer"
                   className="profile-image"
                 />
