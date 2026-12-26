@@ -1,404 +1,229 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Bot, Sparkles, RefreshCw } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Bot, Send, Sparkles, X } from 'lucide-react';
 
 const AIChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [input, setInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "👋 Hi! I'm **Sathish's AI Assistant**. Ask me anything about Sathish's software projects, technical skills, B.E. CSE education, or contact options!",
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    }
+      text: "Hi! I'm Sathish's AI Assistant. Ask me about his projects, tech stack, education, or how to get in touch.",
+    },
   ]);
-  const [input, setInput] = useState('');
-  const [loading, setLoading] = useState(false);
-  const messagesEndRef = useRef(null);
 
+  const endRef = useRef(null);
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
   const quickPrompts = [
-    "What are Sathish's top projects?",
-    "Tell me about his technical skills",
-    "What is his academic background?",
-    "How can I contact Sathish?"
+    'What are his top projects?',
+    'What is his tech stack?',
+    'Tell me about his education',
   ];
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   useEffect(() => {
-    if (isOpen) {
-      scrollToBottom();
-    }
-  }, [messages, isOpen]);
+    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isTyping]);
 
-  const handleSend = async (textToSend) => {
-    const query = textToSend || input;
-    if (!query || !query.trim()) return;
+  const handleSend = async (customText) => {
+    const query = (customText || input).trim();
+    if (!query || isTyping) return;
 
-    const userMsg = {
-      sender: 'user',
-      text: query,
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    if (!textToSend) setInput('');
-    setLoading(true);
+    setMessages((prev) => [...prev, { sender: 'user', text: query }]);
+    setInput('');
+    setIsTyping(true);
 
     try {
       const res = await fetch(`${API_URL}/ai-chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: query })
+        body: JSON.stringify({ message: query }),
       });
-
       const data = await res.json();
       if (res.ok && data.success) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            sender: 'bot',
-            text: data.reply,
-            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          }
-        ]);
-      } else {
-        throw new Error(data.message || 'Failed to get response');
+        setMessages((prev) => [...prev, { sender: 'bot', text: data.reply }]);
+        setIsTyping(false);
+        return;
       }
-    } catch (err) {
-      console.warn('AI Chat fallback:', err.message);
-      let fallbackText = "I'm currently operating in fast local mode! Sathish is a Full Stack Developer specializing in React.js, Node.js, Express, MongoDB, Java, and Python. You can explore his projects above or email him directly at sathishkumar46506@gmail.com.";
-
-      const q = query.toLowerCase();
-      if (q.includes('project')) {
-        fallbackText = "🚀 Sathish's featured projects include:\n1. Smart Traffic Finder (Python, ML, Leaflet)\n2. Smart Book Finder & Exchange Platform (React Native, Expo, MongoDB)\n3. InfraSight AI (React, Express, Gemini AI)\n4. Online Hostel Booking System (Full-Stack MERN)";
-      } else if (q.includes('skill')) {
-        fallbackText = "⚡ Sathish's technical toolkit includes React.js, Node.js, Express.js, MongoDB, Java (OOP/DSA), Python, JavaScript ES6+, HTML5/CSS3, MySQL, and REST APIs.";
-      } else if (q.includes('education') || q.includes('college')) {
-        fallbackText = "🎓 Sathish is pursuing B.E. Computer Science & Engineering (2024–2028) at Sri Shakthi Institute of Engineering and Technology with a 7.69 CGPA.";
-      }
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: 'bot',
-          text: fallbackText,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
-    } finally {
-      setLoading(false);
+    } catch {
+      // Fallback below
     }
-  };
 
-  const renderFormattedText = (text) => {
-    const lines = text.split('\n');
-    return lines.map((line, i) => {
-      let formattedLine = line
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--accent-terracotta); text-decoration:underline;">$1</a>');
+    const q = query.toLowerCase();
+    let reply =
+      'Sathish Kumar is a Full Stack Developer & B.E. CSE student (CGPA 7.69) at Sri Shakthi Institute of Engineering and Technology.';
+    if (q.includes('project')) {
+      reply =
+        'Featured projects: 1) Smart Traffic Finder (React, Python, OpenStreetMap), 2) Buddy AI (React, Flask, MongoDB), 3) InfraSight AI (Python, AI, Geospatial), 4) Hostel Booking System (Node.js, Express, MongoDB).';
+    } else if (q.includes('skill') || q.includes('stack') || q.includes('tech')) {
+      reply =
+        'Core stack: HTML, CSS, JavaScript, React.js, Node.js, Express.js, Python, Java, MongoDB, MySQL, Git, and GitHub.';
+    } else if (q.includes('education') || q.includes('college')) {
+      reply =
+        'Pursuing B.E. Computer Science & Engineering (2024–2028) at Sri Shakthi Institute of Engineering and Technology with a 7.69 CGPA.';
+    }
 
-      return (
-        <div key={i} dangerouslySetInnerHTML={{ __html: formattedLine }} style={{ marginBottom: i < lines.length - 1 ? '4px' : '0' }} />
-      );
-    });
+    setMessages((prev) => [...prev, { sender: 'bot', text: reply }]);
+    setIsTyping(false);
   };
 
   return (
-    <div className="ai-chat-root-wrapper">
-      {/* Compact Mobile-Safe Floating Launcher Button */}
-      {!isOpen && (
-        <button
-          onClick={() => setIsOpen(true)}
-          className="ai-chat-launcher-btn"
-          title="Ask Sathish AI"
-          aria-label="Open Ask Sathish AI chatbot"
-        >
-          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-            <Bot size={20} />
-            <Sparkles size={10} style={{ position: 'absolute', top: '-3px', right: '-5px', color: '#fef08a' }} />
-          </div>
-          <span className="ai-launcher-label">Ask Sathish AI</span>
-          <span className="ai-launcher-pulse" />
-        </button>
-      )}
+    <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 95 }}>
+      <AnimatePresence>
+        {!isOpen && (
+          <motion.button
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.85, opacity: 0 }}
+            onClick={() => setIsOpen(true)}
+            aria-label="Open Sathish AI Assistant"
+            className="btn-neon"
+            style={{
+              borderRadius: '999px',
+              padding: '12px 18px',
+              fontSize: '0.86rem',
+            }}
+          >
+            <Sparkles size={16} />
+            Ask AI
+          </motion.button>
+        )}
+      </AnimatePresence>
 
-      {/* Chat Window Drawer */}
-      {isOpen && (
-        <div className="ai-chat-window-drawer glass-card">
-          {/* Header */}
-          <div className="ai-chat-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div className="ai-chat-avatar-icon">
-                <Bot size={18} color="#ffffff" />
-              </div>
-              <div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
-                  Sathish AI Assistant
-                </h4>
-                <div style={{ fontSize: '0.725rem', opacity: 0.9, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#34d399' }} />
-                  Online
-                </div>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setIsOpen(false)}
-              className="ai-chat-close-btn"
-              aria-label="Close AI Chat"
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ duration: 0.22 }}
+            className="glass-panel"
+            style={{
+              width: 'min(360px, calc(100vw - 32px))',
+              height: '460px',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+              background: 'var(--bg-glass-strong)',
+              border: '1px solid var(--border-accent)',
+              boxShadow: 'var(--shadow-glass), var(--shadow-neon)',
+            }}
+          >
+            {/* Header */}
+            <div
+              style={{
+                padding: '14px 16px',
+                borderBottom: '1px solid var(--border-subtle)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                background: 'var(--accent-soft)',
+              }}
             >
-              <X size={16} />
-            </button>
-          </div>
-
-          {/* Messages Feed */}
-          <div className="ai-chat-messages-container">
-            {messages.map((msg, idx) => (
-              <div
-                key={idx}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: msg.sender === 'user' ? 'flex-end' : 'flex-start',
-                }}
-              >
-                <div
-                  style={{
-                    maxWidth: '85%',
-                    padding: '10px 14px',
-                    borderRadius: msg.sender === 'user' ? '16px 16px 2px 16px' : '16px 16px 16px 2px',
-                    background: msg.sender === 'user' ? 'var(--text-main)' : 'var(--bg-card)',
-                    color: msg.sender === 'user' ? 'var(--bg-primary)' : 'var(--text-main)',
-                    fontSize: '0.875rem',
-                    fontWeight: 500,
-                    lineHeight: 1.5,
-                    border: msg.sender === 'bot' ? '1px solid var(--border-color)' : 'none',
-                    boxShadow: 'var(--shadow-sm)',
-                  }}
-                >
-                  {renderFormattedText(msg.text)}
-                </div>
-                <span style={{ fontSize: '0.675rem', color: 'var(--text-dim)', marginTop: '3px', padding: '0 4px' }}>
-                  {msg.time}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <Bot size={18} color="var(--accent)" />
+                <span className="font-display" style={{ fontWeight: 700, fontSize: '0.96rem' }}>
+                  Sathish AI
                 </span>
               </div>
-            ))}
-
-            {loading && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-terracotta)', fontSize: '0.8rem', fontWeight: 600, padding: '6px' }}>
-                <RefreshCw size={13} className="animate-spin" /> Thinking...
-              </div>
-            )}
-
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Quick Prompts Bar */}
-          <div className="ai-chat-prompts-bar">
-            {quickPrompts.map((prompt, pIdx) => (
               <button
-                key={pIdx}
-                onClick={() => handleSend(prompt)}
-                disabled={loading}
-                className="ai-chat-prompt-pill"
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close AI Assistant"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--text-main)',
+                  display: 'inline-flex',
+                }}
               >
-                {prompt}
+                <X size={18} />
               </button>
-            ))}
-          </div>
+            </div>
 
-          {/* Input Form */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSend();
-            }}
-            className="ai-chat-input-form"
-          >
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about Sathish..."
-              disabled={loading}
-              className="ai-chat-text-input"
-            />
-            <button
-              type="submit"
-              disabled={loading || !input.trim()}
-              className="ai-chat-send-btn"
+            {/* Messages */}
+            <div style={{ flex: 1, overflowY: 'auto', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {messages.map((msg, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    alignSelf: msg.sender === 'user' ? 'flex-end' : 'flex-start',
+                    maxWidth: '84%',
+                    padding: '10px 13px',
+                    borderRadius: '14px',
+                    fontSize: '0.86rem',
+                    lineHeight: 1.5,
+                    background: msg.sender === 'user' ? 'var(--accent)' : 'var(--input-bg)',
+                    color: msg.sender === 'user' ? '#ffffff' : 'var(--text-main)',
+                    border: msg.sender === 'user' ? 'none' : '1px solid var(--border-glass)',
+                  }}
+                >
+                  {msg.text}
+                </div>
+              ))}
+              {isTyping && (
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>Thinking...</div>
+              )}
+              <div ref={endRef} />
+            </div>
+
+            {/* Quick Prompts */}
+            <div style={{ padding: '0 12px 8px', display: 'flex', gap: '6px', overflowX: 'auto' }}>
+              {quickPrompts.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => handleSend(p)}
+                  style={{
+                    whiteSpace: 'nowrap',
+                    padding: '5px 10px',
+                    borderRadius: '999px',
+                    fontSize: '0.72rem',
+                    background: 'var(--input-bg)',
+                    border: '1px solid var(--border-glass)',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+
+            {/* Input */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSend();
+              }}
+              style={{
+                padding: '10px 12px',
+                borderTop: '1px solid var(--border-subtle)',
+                display: 'flex',
+                gap: '8px',
+              }}
             >
-              <Send size={15} />
-            </button>
-          </form>
-        </div>
-      )}
-
-      <style>{`
-        .ai-chat-root-wrapper {
-          position: fixed;
-          bottom: clamp(14px, 3vw, 24px);
-          right: clamp(14px, 3vw, 24px);
-          z-index: 999;
-        }
-
-        .ai-chat-launcher-btn {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 10px 16px;
-          border-radius: var(--radius-full);
-          background: var(--text-main);
-          color: var(--bg-primary);
-          border: 1px solid var(--border-color);
-          boxShadow: var(--shadow-md);
-          cursor: pointer;
-          font-weight: 700;
-          font-size: 0.85rem;
-          transition: all 0.2s ease;
-        }
-
-        .ai-chat-launcher-btn:hover {
-          transform: translateY(-2px);
-          background: var(--accent-terracotta);
-          color: #ffffff;
-        }
-
-        .ai-launcher-pulse {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: var(--accent-green);
-          box-shadow: 0 0 6px var(--accent-green);
-        }
-
-        .ai-chat-window-drawer {
-          width: 360px;
-          max-width: calc(100vw - 28px);
-          height: 490px;
-          max-height: calc(100vh - 90px);
-          display: flex;
-          flex-direction: column;
-          padding: 0 !important;
-          border-radius: 20px !important;
-          box-shadow: var(--shadow-lg) !important;
-          overflow: hidden;
-          background: var(--bg-card) !important;
-        }
-
-        .ai-chat-header {
-          padding: 14px 16px;
-          background: var(--text-main);
-          color: var(--bg-primary);
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-
-        .ai-chat-avatar-icon {
-          width: 32px;
-          height: 32px;
-          border-radius: 8px;
-          background: rgba(255, 255, 255, 0.15);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .ai-chat-close-btn {
-          background: rgba(255, 255, 255, 0.15);
-          border: none;
-          color: #ffffff;
-          border-radius: 6px;
-          padding: 5px;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .ai-chat-messages-container {
-          flex: 1;
-          padding: 14px;
-          overflow-y: auto;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          background: var(--bg-primary);
-        }
-
-        .ai-chat-prompts-bar {
-          padding: 6px 10px;
-          background: var(--bg-card);
-          border-top: 1px solid var(--border-color);
-          display: flex;
-          gap: 6px;
-          overflow-x: auto;
-          scrollbar-width: none;
-        }
-
-        .ai-chat-prompt-pill {
-          white-space: nowrap;
-          padding: 4px 10px;
-          border-radius: var(--radius-full);
-          background: var(--bg-secondary);
-          border: 1px solid var(--border-color);
-          font-size: 0.725rem;
-          color: var(--accent-terracotta);
-          font-weight: 600;
-          cursor: pointer;
-          flex-shrink: 0;
-        }
-
-        .ai-chat-input-form {
-          padding: 10px 12px;
-          background: var(--bg-card);
-          border-top: 1px solid var(--border-color);
-          display: flex;
-          gap: 6px;
-          align-items: center;
-        }
-
-        .ai-chat-text-input {
-          flex: 1;
-          padding: 8px 12px;
-          border-radius: 10px;
-          border: 1px solid var(--border-color);
-          font-size: 0.85rem;
-          outline: none;
-          color: var(--text-main);
-          background: var(--bg-primary);
-        }
-
-        .ai-chat-send-btn {
-          width: 34px;
-          height: 34px;
-          border-radius: 10px;
-          background: var(--text-main);
-          color: var(--bg-primary);
-          border: none;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-        }
-
-        @media (max-width: 480px) {
-          .ai-launcher-label {
-            display: none;
-          }
-          .ai-chat-launcher-btn {
-            padding: 10px;
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            justify-content: center;
-          }
-        }
-      `}</style>
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask about Sathish..."
+                aria-label="Ask Sathish AI"
+                className="glass-input"
+                style={{ padding: '9px 12px', fontSize: '0.86rem' }}
+              />
+              <button
+                type="submit"
+                aria-label="Send message"
+                className="btn-neon"
+                style={{ padding: '9px 12px', borderRadius: '11px' }}
+              >
+                <Send size={15} />
+              </button>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

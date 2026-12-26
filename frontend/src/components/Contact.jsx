@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle, MessageSquare } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { AlertCircle, CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, MessageSquare, Send } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -7,7 +9,7 @@ const Contact = () => {
     email: '',
     subject: '',
     message: '',
-    honeypot: '', // Anti-spam field
+    honeypot: '',
   });
 
   const [status, setStatus] = useState({
@@ -20,31 +22,38 @@ const Contact = () => {
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    if (status.error || status.success) {
+      setStatus((prev) => ({ ...prev, error: false, success: false, message: '' }));
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Client-side validation
-    if (!formData.name.trim() || !formData.email.trim() || !formData.subject.trim() || !formData.message.trim()) {
-      setStatus({
-        loading: false,
-        success: false,
-        error: true,
-        message: 'Please fill in all required fields before sending.',
-      });
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (name.length < 2) {
+      setStatus({ loading: false, success: false, error: true, message: 'Please enter your name (at least 2 characters).' });
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email.trim())) {
-      setStatus({
-        loading: false,
-        success: false,
-        error: true,
-        message: 'Please enter a valid email address.',
-      });
+    if (!emailRegex.test(email)) {
+      setStatus({ loading: false, success: false, error: true, message: 'Please enter a valid email address.' });
+      return;
+    }
+
+    if (subject.length < 2) {
+      setStatus({ loading: false, success: false, error: true, message: 'Please enter a subject (at least 2 characters).' });
+      return;
+    }
+
+    if (message.length < 5) {
+      setStatus({ loading: false, success: false, error: true, message: 'Please enter a message (at least 5 characters).' });
       return;
     }
 
@@ -53,10 +62,8 @@ const Contact = () => {
     try {
       const response = await fetch(`${API_URL}/messages`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message, honeypot: formData.honeypot }),
       });
 
       const data = await response.json();
@@ -66,347 +73,350 @@ const Contact = () => {
           loading: false,
           success: true,
           error: false,
-          message: data.message || 'Message sent successfully! Sathish has received your email in his Gmail inbox.',
+          message: data.message || 'Message sent successfully!',
         });
         setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
       } else {
-        // Real Error from backend
         setStatus({
           loading: false,
           success: false,
           error: true,
-          message: data.message || 'Failed to send message. Please verify your backend Gmail App Password.',
+          message: data.message || 'Failed to send message. Please try again later.',
         });
       }
-    } catch (err) {
-      console.error('Contact Form Submission Error:', err);
+    } catch {
       setStatus({
         loading: false,
         success: false,
         error: true,
-        message: 'Network error: Unable to connect to backend server. Please make sure the server is running.',
+        message: 'Unable to reach the backend server. Please verify the API server is running or email directly.',
       });
     }
   };
 
   return (
-    <section id="contact" style={{ background: 'rgba(10, 13, 20, 0.6)' }}>
-      <div className="section-container">
-        <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <div className="section-title-badge">
-            <MessageSquare size={14} />
-            Get In Touch
-          </div>
-          <h2 className="section-heading">
-            Let's Connect & <span className="gradient-text">Build Together</span>
-          </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Have a project in mind, a job opportunity, or just want to chat tech? Drop me a message below!
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '40px',
-          }}
+    <section id="contact" className="section-wrap">
+      <div className="container-xl">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          style={{ marginBottom: '40px' }}
         >
-          {/* Contact Details Sidebar */}
-          <div className="glass-card" style={{ padding: '36px' }}>
-            <h3 style={{ fontSize: '1.4rem', color: '#0f172a', fontWeight: 800, marginBottom: '16px' }}>
-              Contact Information
-            </h3>
-            <p style={{ color: '#334155', fontWeight: 500, marginBottom: '32px', lineHeight: 1.6 }}>
-              I am actively seeking full-time Software Developer roles and freelance opportunities. Feel free to reach out directly via email, phone, or the contact form.
-            </p>
+          <div className="section-kicker">
+            <MessageSquare size={14} />
+            Contact
+          </div>
+          <h2 className="section-title">
+            Let's Build <span className="text-neon">Something Remarkable</span>
+          </h2>
+          <p className="section-desc">
+            Open to full-stack engineering roles, internship opportunities, and collaborative AI/web projects.
+          </p>
+        </motion.div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div
+        <div className="contact-grid">
+          {/* Left: Direct Channels */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="glass-panel"
+            style={{ padding: '30px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '24px' }}
+          >
+            <div>
+              <h3 className="font-display" style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '10px' }}>
+                Direct Channels
+              </h3>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem', lineHeight: 1.65, marginBottom: '24px' }}>
+                Send a message through the form or connect directly via email, GitHub, or LinkedIn.
+              </p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="glass-panel-hover"
                   style={{
-                    width: '46px',
-                    height: '46px',
-                    borderRadius: '12px',
-                    background: 'rgba(79, 70, 229, 0.1)',
-                    border: '1px solid rgba(79, 70, 229, 0.25)',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#4f46e5',
+                    gap: '14px',
+                    padding: '15px',
+                    borderRadius: '14px',
+                    background: 'var(--input-bg)',
+                    border: '1px solid var(--border-glass)',
                   }}
                 >
-                  <Mail size={20} />
-                </div>
-                <div>
-                  <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Email</div>
-                  <a
-                    href="mailto:sathishkumar46506@gmail.com"
-                    style={{ fontWeight: 800, color: '#0f172a' }}
+                  <div
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '12px',
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--border-accent)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'var(--accent)',
+                      flexShrink: 0,
+                    }}
                   >
-                    sathishkumar46506@gmail.com
-                  </a>
-                </div>
-              </div>
+                    <Mail size={18} />
+                  </div>
+                  <div style={{ overflow: 'hidden' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', fontWeight: 600 }}>Email</div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-main)', wordBreak: 'break-all' }}>
+                      {PROFILE.email}
+                    </div>
+                  </div>
+                </a>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-panel-hover"
                   style={{
-                    width: '46px',
-                    height: '46px',
-                    borderRadius: '12px',
-                    background: 'rgba(147, 51, 234, 0.1)',
-                    border: '1px solid rgba(147, 51, 234, 0.25)',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#9333ea',
+                    gap: '14px',
+                    padding: '15px',
+                    borderRadius: '14px',
+                    background: 'var(--input-bg)',
+                    border: '1px solid var(--border-glass)',
                   }}
                 >
-                  <MapPin size={20} />
-                </div>
-                <div>
-                  <div style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Location</div>
-                  <div style={{ fontWeight: 800, color: '#0f172a' }}>Coimbatore, Tamil Nadu, India</div>
-                </div>
+                  <div
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '12px',
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--border-accent)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'var(--accent)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Github size={18} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', fontWeight: 600 }}>GitHub</div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                      github.com/sathish781
+                    </div>
+                  </div>
+                </a>
+
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-panel-hover"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '14px',
+                    padding: '15px',
+                    borderRadius: '14px',
+                    background: 'var(--input-bg)',
+                    border: '1px solid var(--border-glass)',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '12px',
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--border-accent)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'var(--accent)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Linkedin size={18} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', fontWeight: 600 }}>LinkedIn</div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                      Sathish Kumar S
+                    </div>
+                  </div>
+                </a>
               </div>
             </div>
 
-            {/* Status box */}
             <div
               style={{
-                marginTop: '40px',
-                padding: '16px 20px',
-                borderRadius: '14px',
-                background: 'rgba(5, 150, 105, 0.08)',
-                border: '1px solid rgba(5, 150, 105, 0.2)',
+                paddingTop: '16px',
+                borderTop: '1px solid var(--border-subtle)',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
+                gap: '8px',
+                fontSize: '0.86rem',
+                color: 'var(--text-muted)',
               }}
             >
-              <div
-                style={{
-                  width: '10px',
-                  height: '10px',
-                  borderRadius: '50%',
-                  background: '#059669',
-                  boxShadow: '0 0 10px #059669',
-                }}
-              />
-              <span style={{ fontSize: '0.875rem', color: '#059669', fontWeight: 700 }}>
-                Response time: Typically within 24 hours
-              </span>
+              <MapPin size={15} color="var(--accent)" />
+              <span>{PROFILE.location}</span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Interactive Contact Form */}
-          <div className="glass-card" style={{ padding: '36px' }}>
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              {/* Anti-spam honeypot input (hidden) */}
-              <input
-                type="text"
-                name="honeypot"
-                value={formData.honeypot}
-                onChange={handleChange}
-                style={{ display: 'none' }}
-                tabIndex="-1"
-                autoComplete="off"
-              />
+          {/* Right: Contact Form */}
+          <motion.form
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            onSubmit={handleSubmit}
+            noValidate
+            className="glass-panel"
+            style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '16px' }}
+          >
+            {/* Anti-spam Honeypot */}
+            <input
+              type="text"
+              name="honeypot"
+              value={formData.honeypot}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '-9999px', opacity: 0, width: 0, height: 0 }}
+            />
 
-              {status.success && (
-                <div
-                  style={{
-                    padding: '14px 18px',
-                    borderRadius: '12px',
-                    background: 'rgba(5, 150, 105, 0.15)',
-                    border: '1px solid rgba(5, 150, 105, 0.4)',
-                    color: '#059669',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    fontSize: '0.95rem',
-                    fontWeight: 700,
-                  }}
-                >
-                  <CheckCircle2 size={20} />
-                  {status.message}
-                </div>
-              )}
-
-              {status.error && (
-                <div
-                  style={{
-                    padding: '14px 18px',
-                    borderRadius: '12px',
-                    background: 'rgba(220, 38, 38, 0.15)',
-                    border: '1px solid rgba(220, 38, 38, 0.4)',
-                    color: '#dc2626',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    fontSize: '0.95rem',
-                    fontWeight: 700,
-                  }}
-                >
-                  <AlertCircle size={20} />
-                  {status.message}
-                </div>
-              )}
-
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
               <div>
-                <label
-                  style={{
-                    display: 'block',
-                    fontSize: '0.9rem',
-                    fontWeight: 700,
-                    marginBottom: '8px',
-                    color: '#0f172a',
-                  }}
-                >
-                  Your Name *
+                <label htmlFor="contact-name" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '7px', color: 'var(--text-muted)' }}>
+                  Name
                 </label>
                 <input
-                  type="text"
+                  id="contact-name"
                   name="name"
+                  type="text"
+                  required
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="e.g. Alex Morgan"
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '12px 16px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    border: '1px solid rgba(203, 213, 225, 0.9)',
-                    color: '#0f172a',
-                    fontSize: '0.95rem',
-                    fontWeight: 500,
-                    outline: 'none',
-                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.03)',
-                  }}
+                  placeholder="Your full name"
+                  className="glass-input"
                 />
               </div>
 
               <div>
-                <label
-                  style={{
-                    display: 'block',
-                    fontSize: '0.9rem',
-                    fontWeight: 700,
-                    marginBottom: '8px',
-                    color: '#0f172a',
-                  }}
-                >
-                  Your Email *
+                <label htmlFor="contact-email" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '7px', color: 'var(--text-muted)' }}>
+                  Email
                 </label>
                 <input
-                  type="email"
+                  id="contact-email"
                   name="email"
+                  type="email"
+                  required
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="alex@example.com"
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '12px 16px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    border: '1px solid rgba(203, 213, 225, 0.9)',
-                    color: '#0f172a',
-                    fontSize: '0.95rem',
-                    fontWeight: 500,
-                    outline: 'none',
-                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.03)',
-                  }}
+                  placeholder="you@example.com"
+                  className="glass-input"
                 />
               </div>
+            </div>
 
-              <div>
-                <label
-                  style={{
-                    display: 'block',
-                    fontSize: '0.9rem',
-                    fontWeight: 700,
-                    marginBottom: '8px',
-                    color: '#0f172a',
-                  }}
-                >
-                  Subject *
-                </label>
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Project Inquiry / Job Opportunity"
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '12px 16px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    border: '1px solid rgba(203, 213, 225, 0.9)',
-                    color: '#0f172a',
-                    fontSize: '0.95rem',
-                    fontWeight: 500,
-                    outline: 'none',
-                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.03)',
-                  }}
-                />
-              </div>
+            <div>
+              <label htmlFor="contact-subject" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '7px', color: 'var(--text-muted)' }}>
+                Subject
+              </label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                required
+                value={formData.subject}
+                onChange={handleChange}
+                placeholder="Project collaboration, internship, or inquiry"
+                className="glass-input"
+              />
+            </div>
 
-              <div>
-                <label
-                  style={{
-                    display: 'block',
-                    fontSize: '0.9rem',
-                    fontWeight: 700,
-                    marginBottom: '8px',
-                    color: '#0f172a',
-                  }}
-                >
-                  Message *
-                </label>
-                <textarea
-                  name="message"
-                  rows="4"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Write your message details here..."
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '12px 16px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    border: '1px solid rgba(203, 213, 225, 0.9)',
-                    color: '#0f172a',
-                    fontSize: '0.95rem',
-                    fontWeight: 500,
-                    outline: 'none',
-                    resize: 'vertical',
-                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.03)',
-                  }}
-                />
-              </div>
+            <div>
+              <label htmlFor="contact-message" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '7px', color: 'var(--text-muted)' }}>
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                required
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Tell me about your project or opportunity..."
+                className="glass-input"
+                style={{ resize: 'vertical', minHeight: '126px' }}
+              />
+            </div>
 
-              <button
-                type="submit"
-                className="btn btn-primary"
-                disabled={status.loading}
-                style={{ width: '100%', padding: '14px', marginTop: '10px' }}
+            {status.error && (
+              <div
+                role="alert"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  background: 'rgba(255, 38, 63, 0.14)',
+                  border: '1px solid var(--border-accent)',
+                  color: 'var(--text-main)',
+                  fontSize: '0.88rem',
+                }}
               >
-                {status.loading ? (
-                  'Sending Message...'
-                ) : (
-                  <>
-                    Send Message <Send size={18} />
-                  </>
-                )}
-              </button>
-            </form>
-          </div>
+                <AlertCircle size={18} color="var(--accent)" style={{ flexShrink: 0 }} />
+                <span>{status.message}</span>
+              </div>
+            )}
+
+            {status.success && (
+              <div
+                role="status"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  background: 'rgba(34, 197, 94, 0.14)',
+                  border: '1px solid rgba(34, 197, 94, 0.45)',
+                  color: 'var(--text-main)',
+                  fontSize: '0.88rem',
+                }}
+              >
+                <CheckCircle2 size={18} color="var(--success)" style={{ flexShrink: 0 }} />
+                <span>{status.message}</span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={status.loading}
+              className="btn-neon"
+              style={{ width: '100%', marginTop: '4px' }}
+            >
+              {status.loading ? (
+                <>
+                  <Loader2 size={17} style={{ animation: 'spin 1s linear infinite' }} />
+                  Sending Message...
+                </>
+              ) : (
+                <>
+                  <Send size={17} />
+                  Send Message
+                </>
+              )}
+            </button>
+          </motion.form>
         </div>
       </div>
     </section>

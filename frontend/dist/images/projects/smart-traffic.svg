@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="75%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#FF263F" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="route" x1="120" y1="360" x2="660" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF263F"/>
+      <stop offset="50%" stop-color="#FF5E73"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#0A0A0C"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <!-- City road network -->
+  <g stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2">
+    <path d="M60 120 H740 M60 220 H740 M60 320 H740"/>
+    <path d="M160 40 V410 M320 40 V410 M480 40 V410 M640 40 V410"/>
+    <path d="M160 320 L320 220 L480 220 L640 120" stroke-opacity="0.18"/>
+  </g>
+  <!-- Congested segment -->
+  <path d="M160 220 H320 V120 H480" stroke="#FF263F" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="6 6"/>
+  <!-- Optimal AI Route -->
+  <path d="M130 350 L160 320 L320 320 L480 220 L640 120 L680 95" stroke="url(#route)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 350 L160 320 L320 320 L480 220 L640 120 L680 95" stroke="#FF263F" stroke-opacity="0.35" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nodes -->
+  <circle cx="130" cy="350" r="9" fill="#FF263F"/>
+  <circle cx="130" cy="350" r="18" stroke="#FF263F" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="480" cy="220" r="6" fill="#FFFFFF"/>
+  <circle cx="680" cy="95" r="9" fill="#FFFFFF"/>
+  <circle cx="680" cy="95" r="18" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Floating Telemetry HUD -->
+  <rect x="44" y="40" width="210" height="84" rx="14" fill="#121216" fill-opacity="0.88" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <circle cx="68" cy="66" r="5" fill="#FF263F"/>
+  <text x="84" y="70" fill="#FFFFFF" font-family="monospace" font-size="13" font-weight="700">AI ROUTE ENGINE</text>
+  <text x="64" y="96" fill="#A1A1AA" font-family="monospace" font-size="12">ETA: 14m · -32% CONGESTION</text>
+  <rect x="530" y="325" width="225" height="82" rx="14" fill="#121216" fill-opacity="0.88" stroke="#FF263F" stroke-opacity="0.35"/>
+  <text x="550" y="355" fill="#FF263F" font-family="monospace" font-size="12" font-weight="700">OPENSTREETMAP LIVE</text>
+  <text x="550" y="382" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="700">98.4% Flow Confidence</text>
+</svg>

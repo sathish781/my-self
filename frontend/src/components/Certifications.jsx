@@ -1,271 +1,132 @@
-import React, { useState } from 'react';
-import { Award, ShieldCheck, BadgeCheck, Trophy, Flame, Sparkles } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Award, BadgeCheck, ShieldCheck } from 'lucide-react';
+import { CERTIFICATIONS } from '../data/portfolioData';
 
 const Certifications = () => {
-  const [activeTab, setActiveTab] = useState('All');
-
-  const tabs = ['All', 'Certifications', 'Hackathons & Achievements'];
-
-  const items = [
-    // Certifications
-    {
-      type: 'Certifications',
-      title: 'Programming in Java',
-      issuer: 'NPTEL Certification',
-      date: '2025',
-      description:
-        'Certified in core Java programming concepts, object-oriented programming (OOP), data structures, and algorithmic logic.',
-      skills: ['Java', 'OOP', 'Data Structures', 'Algorithmic Problem Solving'],
-      icon: <BadgeCheck size={20} />,
-    },
-    {
-      type: 'Certifications',
-      title: 'React.js Web Development',
-      issuer: 'Frontend Specialization',
-      date: '2026',
-      description:
-        'Mastered React.js fundamentals, component architecture, custom hooks, dynamic rendering, and responsive UI design.',
-      skills: ['React.js', 'Frontend Architecture', 'Hooks', 'Responsive Web'],
-      icon: <BadgeCheck size={20} />,
-    },
-    {
-      type: 'Certifications',
-      title: 'Cloud Computing Fundamentals',
-      issuer: 'Cloud Technology Specialization',
-      date: '2026',
-      description:
-        'Gained in-depth knowledge of cloud architecture, infrastructure fundamentals, web hosting, and cloud deployment models.',
-      skills: ['Cloud Architecture', 'Web Hosting', 'Infrastructure', 'Deployment'],
-      icon: <BadgeCheck size={20} />,
-    },
-
-    // Hackathons & Achievements
-    {
-      type: 'Hackathons & Achievements',
-      title: 'Adobe University Hackathon',
-      issuer: 'Adobe / Unstop',
-      date: '9 August 2026',
-      description:
-        'Participated in the prestigious Adobe University Hackathon, collaborating on tech-driven solutions and rapid application design.',
-      skills: ['National Competition', 'Product Strategy', 'Problem Solving'],
-      icon: <Trophy size={20} />,
-    },
-    {
-      type: 'Hackathons & Achievements',
-      title: 'TENSOR’26 – 24 Hour National AI Hackathon',
-      issuer: 'Dept of AIML & IEEE Student Branch, SRMIST',
-      date: '16–17 August 2026',
-      description:
-        'Represented Sri Shakthi Institute of Engineering and Technology in an intense 24-hour national AI hackathon building AI prototypes.',
-      skills: ['AI & ML', '24-Hour Hackathon', 'IEEE SRM', 'Python & Flask'],
-      icon: <Flame size={20} />,
-    },
-    {
-      type: 'Hackathons & Achievements',
-      title: 'JCT SDG Hackathon 2026',
-      issuer: 'JCT College of Engineering and Technology',
-      date: '2026',
-      description:
-        'Competed in a regional hackathon focused on engineering technology-driven solutions aligned with Sustainable Development Goals.',
-      skills: ['Sustainable AI', 'Hackathon Prototype', 'Social Impact'],
-      icon: <Trophy size={20} />,
-    },
-    {
-      type: 'Hackathons & Achievements',
-      title: 'QuizOff 2026 – India’s Biggest AI Quiz',
-      issuer: 'CampusCrew / Unstop',
-      date: '19 July 2026',
-      description:
-        'Competed in India’s largest national AI quiz competition testing deep knowledge in artificial intelligence and machine learning.',
-      skills: ['Artificial Intelligence', 'Machine Learning', 'National Event'],
-      icon: <Sparkles size={20} />,
-    },
-  ];
-
-  const filteredItems =
-    activeTab === 'All' ? items : items.filter((item) => item.type === activeTab);
-
   return (
-    <section id="certifications">
-      <div className="section-container">
-        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <div className="section-title-badge">
+    <section id="certifications" className="section-wrap">
+      <div className="container-xl">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          style={{ marginBottom: '40px' }}
+        >
+          <div className="section-kicker">
             <ShieldCheck size={14} />
-            Credentials & Achievements
+            Certifications
           </div>
-          <h2 className="section-heading">
-            Certifications & <span className="gradient-text">Hackathons</span>
+          <h2 className="section-title">
+            Verified <span className="text-neon">Credentials</span>
           </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            A record of formal certifications, competitive hackathons, and national tech events I have participated in.
+          <p className="section-desc">
+            Formal technical certifications validating core computer science, frontend, cloud, and database skills.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Tabs */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            gap: '8px',
-            marginBottom: '36px',
-            flexWrap: 'wrap',
-          }}
-        >
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
+        <div className="certifications-grid">
+          {CERTIFICATIONS.map((cert, idx) => (
+            <motion.div
+              key={cert.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className="glass-panel glass-panel-hover"
               style={{
-                padding: '8px 20px',
-                borderRadius: 'var(--radius-full)',
-                border: activeTab === tab ? '1px solid var(--accent-terracotta)' : '1px solid var(--border-color)',
-                background: activeTab === tab ? 'var(--accent-terracotta-light)' : 'var(--bg-secondary)',
-                color: activeTab === tab ? 'var(--accent-terracotta)' : 'var(--text-muted)',
-                fontWeight: activeTab === tab ? 700 : 600,
-                fontSize: '0.875rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        {/* Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '20px',
-          }}
-        >
-          {filteredItems.map((item, index) => (
-            <div
-              key={index}
-              className="glass-card"
-              style={{
+                padding: '26px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                padding: '24px',
+                gap: '18px',
+                position: 'relative',
+                overflow: 'hidden',
               }}
             >
+              {/* Subtle Corner Ribbon Glow */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: '-36px',
+                  right: '-36px',
+                  width: '120px',
+                  height: '120px',
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, rgba(255,38,63,0.18), transparent 70%)',
+                  pointerEvents: 'none',
+                }}
+              />
+
               <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: '14px',
-                  }}
-                >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '16px' }}>
                   <div
                     style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'var(--bg-secondary)',
-                      border: '1px solid var(--border-color)',
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '13px',
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--border-accent)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: item.type === 'Certifications' ? 'var(--accent-green)' : 'var(--accent-terracotta)',
+                      color: 'var(--accent)',
                     }}
                   >
-                    {item.icon}
+                    <BadgeCheck size={22} />
                   </div>
+
                   <span
+                    className="font-mono"
                     style={{
-                      fontSize: '0.75rem',
-                      padding: '3px 8px',
-                      borderRadius: 'var(--radius-full)',
-                      background: 'var(--bg-secondary)',
-                      color: 'var(--text-dim)',
-                      fontWeight: 600,
-                      border: '1px solid var(--border-color)',
+                      padding: '5px 11px',
+                      borderRadius: '999px',
+                      fontSize: '0.73rem',
+                      fontWeight: 700,
+                      background: 'var(--input-bg)',
+                      border: '1px solid var(--border-glass)',
+                      color: 'var(--text-muted)',
                     }}
                   >
-                    {item.date}
+                    {cert.category}
                   </span>
                 </div>
 
-                <div
-                  style={{
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px',
-                    color: item.type === 'Certifications' ? 'var(--accent-green)' : 'var(--accent-terracotta)',
-                    marginBottom: '4px',
-                  }}
-                >
-                  {item.type}
-                </div>
-
-                <h3
-                  style={{
-                    fontSize: '1.15rem',
-                    color: 'var(--text-main)',
-                    fontWeight: 700,
-                    marginBottom: '4px',
-                  }}
-                >
-                  {item.title}
+                <h3 className="font-display" style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '6px' }}>
+                  {cert.title}
                 </h3>
-
-                <div
-                  style={{
-                    fontSize: '0.85rem',
-                    color: 'var(--text-muted)',
-                    fontWeight: 600,
-                    marginBottom: '12px',
-                  }}
-                >
-                  {item.issuer}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent)', fontSize: '0.86rem', fontWeight: 600, marginBottom: '12px' }}>
+                  <Award size={15} />
+                  <span>{cert.issuer}</span>
                 </div>
 
-                <p
-                  style={{
-                    fontSize: '0.85rem',
-                    color: 'var(--text-muted)',
-                    fontWeight: 500,
-                    marginBottom: '18px',
-                    lineHeight: 1.5,
-                  }}
-                >
-                  {item.description}
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.91rem', lineHeight: 1.6 }}>
+                  {cert.summary}
                 </p>
               </div>
 
-              <div>
-                {/* Skills tags */}
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '6px',
-                  }}
-                >
-                  {item.skills.map((skill, sIdx) => (
-                    <span
-                      key={sIdx}
-                      style={{
-                        fontSize: '0.75rem',
-                        padding: '3px 8px',
-                        borderRadius: 'var(--radius-full)',
-                        background: 'var(--bg-secondary)',
-                        border: '1px solid var(--border-color)',
-                        color: 'var(--text-main)',
-                        fontWeight: 600,
-                      }}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '12px', borderTop: '1px solid var(--border-subtle)' }}>
+                {cert.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="font-mono"
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: '8px',
+                      fontSize: '0.74rem',
+                      fontWeight: 600,
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--border-accent)',
+                      color: 'var(--text-main)',
+                    }}
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

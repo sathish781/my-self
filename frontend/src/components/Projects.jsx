@@ -1,407 +1,401 @@
-import React, { useState, useEffect } from 'react';
-import { ExternalLink, Github, FolderGit2, Star, Search, Heart, Eye } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ExternalLink, Eye, FolderGit2, Github, Heart, Search, Sparkles } from 'lucide-react';
+import { PROJECTS } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 
 const Projects = () => {
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [loadingLikes, setLoadingLikes] = useState(true);
   const [likes, setLikes] = useState({
     'Smart Traffic Finder': 19,
-    'Smart Book Finder & Exchange Platform': 24,
+    'Buddy AI': 24,
     'InfraSight AI': 31,
-    'Online Hostel Booking System': 15,
+    'Hostel Booking System': 15,
   });
-  const [selectedProject, setSelectedProject] = useState(null);
 
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+  const categories = ['All', 'AI & Geospatial', 'AI Platform', 'Full Stack'];
 
   useEffect(() => {
-    // Fetch live project likes from backend API
+    let active = true;
     const fetchLikes = async () => {
       try {
         const res = await fetch(`${API_URL}/projects/likes`);
         const data = await res.json();
-        if (res.ok && data.success && data.data) {
-          setLikes(data.data);
+        if (active && res.ok && data.success && data.data) {
+          setLikes((prev) => ({ ...prev, ...data.data }));
         }
-      } catch (err) {
-        console.warn('Backend connection notice for project likes:', err.message);
+      } catch {
+        // Keep local defaults if backend is offline
+      } finally {
+        if (active) setLoadingLikes(false);
       }
     };
 
     fetchLikes();
+    return () => {
+      active = false;
+    };
   }, [API_URL]);
 
   const handleLike = async (title) => {
-    // Optimistic UI update
-    setLikes((prev) => ({
-      ...prev,
-      [title]: (prev[title] || 0) + 1,
-    }));
-
+    setLikes((prev) => ({ ...prev, [title]: (prev[title] || 0) + 1 }));
     try {
       await fetch(`${API_URL}/projects/like`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title }),
       });
-    } catch (err) {
-      console.warn('Backend like sync notice:', err.message);
+    } catch {
+      // Optimistic update remains
     }
   };
 
-  const projects = [
-    {
-      title: 'Smart Traffic Finder',
-      category: 'AI & ML Solution',
-      description:
-        'A smart route-finding system that analyzes real-time traffic, weather, road conditions, and route data to suggest optimal routes between locations.',
-      tags: ['Python', 'Flask', 'MongoDB', 'Machine Learning', 'Leaflet', 'OSMnx', 'NetworkX'],
-      github: 'https://github.com/sathish781',
-      demo: '#',
-      featured: true,
-      highlights: [
-        'Suggests optimal routes considering real-time traffic and road conditions',
-        'Integrates weather and route analytics for intelligent path planning',
-        'Interactive map visualization with Leaflet & OpenStreetMap layers',
-      ],
-    },
-    {
-      title: 'Smart Book Finder & Exchange Platform',
-      category: 'Mobile & Full-Stack',
-      description:
-        'A student-focused mobile and web platform for finding, buying, selling, exchanging, donating, and reserving books within academic communities.',
-      tags: ['React Native', 'Expo', 'Node.js', 'Express.js', 'MongoDB Atlas', 'REST API'],
-      github: 'https://github.com/sathish781',
-      demo: '#',
-      featured: true,
-      highlights: [
-        'Peer-to-peer student book exchange and listing catalog',
-        'Supports buying, selling, donating, and instant book reservation',
-        'Role-based admin management and student communication portal',
-      ],
-    },
-    {
-      title: 'InfraSight AI',
-      category: 'AI & ML Solution',
-      description:
-        'An AI-powered urban infrastructure gap analysis platform that analyzes ward-level survey and geographic data to identify municipal infrastructure gaps.',
-      tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Gemini AI', 'GIS/Maps', 'GeoJSON'],
-      github: 'https://github.com/sathish781',
-      demo: '#',
-      featured: true,
-      highlights: [
-        'Identifies gaps in water, sanitation, electricity, roads & waste management',
-        'Provides interactive ward maps and spatial infrastructure gap overlays',
-        'Generates AI-assisted priority intervention planning reports',
-      ],
-    },
-    {
-      title: 'Online Hostel Booking System',
-      category: 'Full-Stack Web App',
-      description:
-        'A comprehensive web-based hostel booking system for managing student profiles, hostels, room availability, and automated booking requests.',
-      tags: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB'],
-      github: 'https://github.com/sathish781',
-      demo: '#',
-      featured: false,
-      highlights: [
-        'Student login, registration, and room allocation workflow',
-        'Real-time room availability tracking and admin dashboard',
-        'Complete CRUD database operations built with Express & MongoDB',
-      ],
-    },
-  ];
-
-  const categories = ['All', 'AI & ML Solution', 'Full-Stack Web App', 'Mobile & Full-Stack'];
-
-  const filteredProjects = projects.filter((project) => {
-    const matchesCategory =
-      selectedCategory === 'All' || project.category.includes(selectedCategory) || (selectedCategory === 'Full-Stack Web App' && project.category.includes('Full-Stack'));
-    const matchesSearch =
-      project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.tags.some((tag) => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-
-    return matchesCategory && matchesSearch;
+  const filteredProjects = PROJECTS.filter((project) => {
+    const matchesCategory = selectedCategory === 'All' || project.category === selectedCategory;
+    const q = searchTerm.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      project.title.toLowerCase().includes(q) ||
+      project.problem.toLowerCase().includes(q) ||
+      project.solution.toLowerCase().includes(q) ||
+      project.stack.some((tech) => tech.toLowerCase().includes(q));
+    return matchesCategory && matchesQuery;
   });
 
   return (
-    <section id="projects">
-      <div className="section-container">
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div className="section-title-badge">
+    <section id="projects" className="section-wrap">
+      <div className="container-xl">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          style={{ marginBottom: '34px' }}
+        >
+          <div className="section-kicker">
             <FolderGit2 size={14} />
-            Featured Work
+            Featured Projects
           </div>
-          <h2 className="section-heading">
-            Projects <span className="gradient-text">I've Built</span>
+          <h2 className="section-title">
+            Selected <span className="text-neon">Engineering Builds</span>
           </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            A showcase of web applications, AI tools, and full-stack software solutions engineered with clean code and user experience in mind.
+          <p className="section-desc">
+            Real-world full-stack, geospatial, and AI systems engineered from problem discovery to deployment.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Controls: Search Bar & Category Filter Pills */}
+        {/* Filter Bar */}
         <div
           style={{
-            maxWidth: '850px',
-            margin: '0 auto 48px auto',
             display: 'flex',
-            flexDirection: 'column',
-            gap: '20px',
+            flexWrap: 'wrap',
             alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '16px',
+            marginBottom: '28px',
           }}
         >
-          {/* Search Bar */}
-          <div
-            style={{
-              width: '100%',
-              maxWidth: '520px',
-              position: 'relative',
-            }}
-          >
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} role="tablist" aria-label="Project categories">
+            {categories.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(category)}
+                  style={{
+                    padding: '9px 16px',
+                    borderRadius: '12px',
+                    fontSize: '0.84rem',
+                    fontWeight: 600,
+                    border: active ? '1px solid var(--accent)' : '1px solid var(--border-glass)',
+                    background: active ? 'var(--accent)' : 'var(--bg-glass)',
+                    color: active ? '#ffffff' : 'var(--text-muted)',
+                    boxShadow: active ? '0 6px 20px var(--accent-glow)' : 'none',
+                    transition: 'all 0.22s ease',
+                  }}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <div style={{ position: 'relative', minWidth: 'min(280px, 100%)', flex: '0 1 300px' }}>
             <Search
-              size={18}
-              style={{
-                position: 'absolute',
-                left: '16px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                color: '#64748b',
-              }}
+              size={16}
+              color="var(--text-dim)"
+              style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
             />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search by tech stack (e.g. React, Python, MongoDB, AI)..."
-              style={{
-                width: '100%',
-                padding: '12px 16px 12px 46px',
-                borderRadius: '9999px',
-                background: 'rgba(255, 255, 255, 0.85)',
-                border: '1px solid rgba(203, 213, 225, 0.9)',
-                fontSize: '0.925rem',
-                color: '#0f172a',
-                outline: 'none',
-                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
-                fontWeight: 500,
-              }}
+              placeholder="Filter by tech or title..."
+              aria-label="Filter projects by technology or title"
+              className="glass-input"
+              style={{ paddingLeft: '40px', paddingTop: '10px', paddingBottom: '10px' }}
             />
           </div>
+        </div>
 
-          {/* Category Filter Pills */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'center' }}>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
+        {/* Project Cards Grid */}
+        <div className="projects-grid">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => (
+              <motion.article
+                layout
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className="glass-panel glass-panel-hover"
                 style={{
-                  padding: '8px 20px',
-                  borderRadius: '9999px',
-                  border: selectedCategory === cat ? '1px solid #4f46e5' : '1px solid rgba(203, 213, 225, 0.8)',
-                  background: selectedCategory === cat ? 'linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(8, 145, 178, 0.15))' : 'rgba(255, 255, 255, 0.8)',
-                  color: selectedCategory === cat ? '#4f46e5' : '#334155',
-                  fontWeight: selectedCategory === cat ? 700 : 600,
-                  fontSize: '0.875rem',
-                  cursor: 'pointer',
-                  boxShadow: selectedCategory === cat ? '0 4px 12px rgba(79, 70, 229, 0.2)' : 'none',
-                  transition: 'all 0.2s ease',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
                 }}
               >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Projects Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(330px, 1fr))',
-            gap: '32px',
-          }}
-        >
-          {filteredProjects.map((project, index) => (
-            <div
-              key={index}
-              className="glass-card"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                position: 'relative',
-                overflow: 'hidden',
-              }}
-            >
-              {project.featured && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '16px',
-                    right: '16px',
-                    background: 'rgba(79, 70, 229, 0.12)',
-                    border: '1px solid rgba(79, 70, 229, 0.3)',
-                    color: '#4f46e5',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    padding: '4px 12px',
-                    borderRadius: 'var(--radius-full)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
-                >
-                  <Star size={12} fill="#4f46e5" /> Featured
-                </div>
-              )}
-
-              <div>
-                <span
-                  style={{
-                    fontSize: '0.825rem',
-                    color: '#0891b2',
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                  }}
-                >
-                  {project.category}
-                </span>
-
-                <h3
-                  style={{
-                    fontSize: '1.4rem',
-                    marginTop: '8px',
-                    marginBottom: '12px',
-                    color: '#0f172a',
-                    fontWeight: 800,
-                  }}
-                >
-                  {project.title}
-                </h3>
-
-                <p
-                  style={{
-                    color: '#334155',
-                    fontSize: '0.95rem',
-                    marginBottom: '20px',
-                    lineHeight: 1.6,
-                    fontWeight: 500,
-                  }}
-                >
-                  {project.description}
-                </p>
-
-                {/* Key Highlights */}
-                <div style={{ marginBottom: '20px' }}>
-                  {project.highlights.map((h, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: '8px',
-                        fontSize: '0.85rem',
-                        color: '#1e293b',
-                        fontWeight: 600,
-                        marginBottom: '6px',
-                      }}
-                    >
-                      <span style={{ color: '#059669', marginTop: '2px', fontWeight: 800 }}>✓</span>
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                {/* Tech Tags */}
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '8px',
-                    marginBottom: '20px',
-                  }}
-                >
-                  {project.tags.map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      style={{
-                        padding: '4px 10px',
-                        background: 'rgba(241, 245, 249, 0.9)',
-                        border: '1px solid rgba(203, 213, 225, 0.8)',
-                        borderRadius: '6px',
-                        fontSize: '0.78rem',
-                        color: '#1e293b',
-                        fontWeight: 600,
-                        fontFamily: 'var(--font-mono)',
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Buttons & Interaction Toolbar */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                  <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-secondary"
-                      style={{ padding: '8px 14px', fontSize: '0.85rem' }}
-                    >
-                      <Github size={15} /> Code
-                    </a>
-                    <button
-                      onClick={() => setSelectedProject(project)}
-                      className="btn btn-outline"
-                      style={{ padding: '8px 14px', fontSize: '0.85rem' }}
-                    >
-                      <Eye size={15} /> Details
-                    </button>
-                  </div>
-
-                  <button
-                    onClick={() => handleLike(project.title)}
+                <div>
+                  {/* Thumbnail */}
+                  <div
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '8px 14px',
-                      borderRadius: '9999px',
-                      background: 'rgba(244, 63, 94, 0.08)',
-                      border: '1px solid rgba(244, 63, 94, 0.25)',
-                      color: '#e11d48',
-                      fontWeight: 700,
-                      fontSize: '0.85rem',
-                      cursor: 'pointer',
-                      transition: 'all 0.2s ease',
+                      position: 'relative',
+                      aspectRatio: '16 / 9',
+                      overflow: 'hidden',
+                      borderBottom: '1px solid var(--border-subtle)',
+                      background: '#0a0a0c',
                     }}
                   >
-                    <Heart size={15} fill="#e11d48" /> {likes[project.title] || 0}
-                  </button>
+                    <motion.img
+                      whileHover={{ scale: 1.04 }}
+                      transition={{ duration: 0.4 }}
+                      src={project.image}
+                      alt={`${project.title} interactive interface preview`}
+                      loading="lazy"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '14px',
+                        left: '14px',
+                        display: 'flex',
+                        gap: '8px',
+                      }}
+                    >
+                      <span
+                        className="font-mono"
+                        style={{
+                          padding: '5px 11px',
+                          borderRadius: '999px',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          background: 'rgba(8, 8, 8, 0.82)',
+                          backdropFilter: 'blur(10px)',
+                          border: '1px solid var(--border-accent)',
+                          color: '#ffffff',
+                        }}
+                      >
+                        {project.category}
+                      </span>
+                    </div>
+
+                    {project.featured && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '14px',
+                          right: '14px',
+                          padding: '5px 10px',
+                          borderRadius: '999px',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          background: 'var(--accent)',
+                          color: '#ffffff',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          boxShadow: '0 4px 14px var(--accent-glow)',
+                        }}
+                      >
+                        <Sparkles size={12} />
+                        Featured
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Body */}
+                  <div style={{ padding: '24px' }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        marginBottom: '14px',
+                      }}
+                    >
+                      <h3 className="font-display" style={{ fontSize: '1.38rem', fontWeight: 700 }}>
+                        {project.title}
+                      </h3>
+
+                      {loadingLikes ? (
+                        <div className="skeleton-box" style={{ width: '58px', height: '30px' }} />
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleLike(project.title)}
+                          aria-label={`Like ${project.title}`}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            padding: '6px 11px',
+                            borderRadius: '999px',
+                            border: '1px solid var(--border-glass)',
+                            background: 'var(--input-bg)',
+                            color: 'var(--text-main)',
+                            fontSize: '0.8rem',
+                            fontWeight: 600,
+                          }}
+                        >
+                          <Heart size={14} color="var(--accent)" fill="var(--accent)" />
+                          {likes[project.title] ?? 0}
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Problem & Solution */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
+                      <div
+                        style={{
+                          padding: '11px 13px',
+                          borderRadius: '12px',
+                          background: 'var(--input-bg)',
+                          borderLeft: '2px solid var(--accent)',
+                        }}
+                      >
+                        <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--accent)', fontWeight: 700, marginBottom: '3px' }}>
+                          PROBLEM
+                        </div>
+                        <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
+                          {project.problem}
+                        </p>
+                      </div>
+
+                      <div
+                        style={{
+                          padding: '11px 13px',
+                          borderRadius: '12px',
+                          background: 'var(--input-bg)',
+                          borderLeft: '2px solid var(--border-glass)',
+                        }}
+                      >
+                        <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-dim)', fontWeight: 700, marginBottom: '3px' }}>
+                          SOLUTION
+                        </div>
+                        <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
+                          {project.solution}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Tech Stack */}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono"
+                          style={{
+                            padding: '5px 10px',
+                            borderRadius: '8px',
+                            fontSize: '0.75rem',
+                            fontWeight: 600,
+                            background: 'var(--accent-soft)',
+                            border: '1px solid var(--border-accent)',
+                            color: 'var(--text-main)',
+                          }}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+
+                {/* Action Footer */}
+                <div
+                  style={{
+                    padding: '0 24px 22px',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '10px',
+                    alignItems: 'center',
+                  }}
+                >
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-glass"
+                    style={{ padding: '10px 15px', fontSize: '0.84rem', borderRadius: '11px', flex: '1 1 auto' }}
+                  >
+                    <Github size={15} />
+                    GitHub
+                  </a>
+
+                  {project.demoUrl ? (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-neon"
+                      style={{ padding: '10px 15px', fontSize: '0.84rem', borderRadius: '11px', flex: '1 1 auto' }}
+                    >
+                      <ExternalLink size={15} />
+                      Live Demo
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="btn-neon"
+                      style={{ padding: '10px 15px', fontSize: '0.84rem', borderRadius: '11px', flex: '1 1 auto' }}
+                    >
+                      <Eye size={15} />
+                      Live Demo / Details
+                    </button>
+                  )}
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
         </div>
+
+        {filteredProjects.length === 0 && (
+          <div className="glass-panel" style={{ padding: '42px', textAlign: 'center', marginTop: '20px' }}>
+            <p style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
+              No projects matched your filter. Try clearing the search or selecting "All".
+            </p>
+          </div>
+        )}
       </div>
 
-      {/* Project Detail Modal */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-          onLike={handleLike}
-          likesCount={likes[selectedProject.title]}
-        />
-      )}
+      <ProjectModal
+        project={selectedProject}
+        likes={selectedProject ? likes[selectedProject.title] ?? 0 : 0}
+        onLike={() => selectedProject && handleLike(selectedProject.title)}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };

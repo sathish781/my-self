@@ -1,24 +1,24 @@
 /**
- * Project Controller - Manages project likes and stats.
+ * Project Controller - Manages project likes and stats safely.
  */
 
-const projectLikesStore = {
+const projectLikesStore = Object.assign(Object.create(null), {
   'Smart Traffic Finder': 19,
-  'Smart Book Finder & Exchange Platform': 24,
+  'Buddy AI': 24,
   'InfraSight AI': 31,
-  'Online Hostel Booking System': 15
-};
+  'Hostel Booking System': 15
+});
 
 // @desc    Get likes count for all projects
 // @route   GET /api/projects/likes
 const getLikes = async (req, res) => {
   try {
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
-      data: projectLikesStore
+      data: { ...projectLikesStore }
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: 'Failed to fetch project likes.'
     });
@@ -29,27 +29,31 @@ const getLikes = async (req, res) => {
 // @route   POST /api/projects/like
 const toggleLike = async (req, res) => {
   try {
-    const { title } = req.body;
-    if (!title) {
+    const rawTitle = req.body?.title;
+    if (!rawTitle || typeof rawTitle !== 'string') {
       return res.status(400).json({
         success: false,
         message: 'Project title is required.'
       });
     }
 
-    if (!projectLikesStore[title]) {
-      projectLikesStore[title] = 1;
-    } else {
-      projectLikesStore[title] += 1;
+    const title = rawTitle.trim();
+    if (title.length < 2 || title.length > 120 || title === '__proto__' || title === 'constructor' || title === 'prototype') {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid project title.'
+      });
     }
 
-    res.status(200).json({
+    projectLikesStore[title] = (projectLikesStore[title] || 0) + 1;
+
+    return res.status(200).json({
       success: true,
       likes: projectLikesStore[title],
       title
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: 'Failed to record like.'
     });

@@ -1,94 +1,80 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
+
+const PARTICLES = [
+  { left: '8%', top: '18%', size: 3, duration: '15s', delay: '0s' },
+  { left: '19%', top: '72%', size: 2, duration: '19s', delay: '-4s' },
+  { left: '28%', top: '34%', size: 3, duration: '17s', delay: '-8s' },
+  { left: '41%', top: '82%', size: 2, duration: '21s', delay: '-2s' },
+  { left: '54%', top: '22%', size: 3, duration: '16s', delay: '-6s' },
+  { left: '66%', top: '64%', size: 2, duration: '20s', delay: '-10s' },
+  { left: '76%', top: '28%', size: 3, duration: '18s', delay: '-3s' },
+  { left: '85%', top: '76%', size: 2, duration: '22s', delay: '-9s' },
+  { left: '92%', top: '42%', size: 3, duration: '16s', delay: '-5s' },
+  { left: '14%', top: '48%', size: 2, duration: '23s', delay: '-12s' },
+];
 
 const AnimatedBackground = ({ theme }) => {
-  const canvasRef = useRef(null);
+  const isDark = theme === 'dark';
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let animationFrameId;
-
-    const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    // Subtle particles
-    const particleCount = Math.min(35, Math.floor(window.innerWidth / 40));
-    const isDark = theme === 'dark';
-    const particleColor = isDark ? '#6366f1' : '#38bdf8';
-
-    const particles = Array.from({ length: particleCount }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      radius: Math.random() * 2 + 1,
-      dx: (Math.random() - 0.5) * 0.3,
-      dy: (Math.random() - 0.5) * 0.3,
-      alpha: Math.random() * 0.3 + 0.1,
-    }));
-
-    const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.dx;
-        p.y += p.dy;
-
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = particleColor;
-        ctx.globalAlpha = p.alpha;
-        ctx.fill();
-        ctx.globalAlpha = 1;
-
-        // Draw elegant connections
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 100) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = particleColor;
-            ctx.globalAlpha = (1 - dist / 100) * 0.08;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-            ctx.globalAlpha = 1;
-          }
-        }
+    const handleVisibility = () => {
+      if (document.hidden) {
+        document.documentElement.classList.add('animations-paused');
+      } else {
+        document.documentElement.classList.remove('animations-paused');
       }
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
-
+    document.addEventListener('visibilitychange', handleVisibility);
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      cancelAnimationFrame(animationFrameId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      document.documentElement.classList.remove('animations-paused');
     };
-  }, [theme]);
+  }, []);
 
   return (
     <div
+      aria-hidden="true"
+      className="bg-system-root"
       style={{
         position: 'fixed',
         inset: 0,
-        pointerEvents: 'none',
         zIndex: 0,
+        pointerEvents: 'none',
         overflow: 'hidden',
+        background: isDark ? '#080808' : '#f6f6f8',
       }}
     >
-      <canvas ref={canvasRef} style={{ width: '100%', height: '100%' }} />
+      {/* Slowly Moving Radial Gradient Layer */}
+      <div className="bg-radial-drift" />
+
+      {/* Subtle Animated Grid */}
+      <div className="bg-grid-layer" />
+
+      {/* Subtle Noise Texture */}
+      <div className="bg-noise-layer" />
+
+      {/* GPU-Accelerated Ambient Light Orbs */}
+      <div className="bg-orb bg-orb-primary" />
+      <div className="bg-orb bg-orb-secondary" />
+
+      {/* Lightweight CSS Floating Particles */}
+      <div className="bg-particles-layer">
+        {PARTICLES.map((p, idx) => (
+          <span
+            key={idx}
+            className="bg-particle"
+            style={{
+              left: p.left,
+              top: p.top,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              animationDuration: p.duration,
+              animationDelay: p.delay,
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 };

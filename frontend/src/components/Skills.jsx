@@ -1,197 +1,131 @@
-import React, { useState } from 'react';
-import { Cpu, Code2, Database, Wrench, Layers } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Layers } from 'lucide-react';
+import { SKILLS_CATEGORIES } from '../data/portfolioData';
+import { TechLogo } from './TechIcons';
 
 const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState('All');
-
-  const categories = ['All', 'Languages', 'Frontend', 'Backend & DB', 'Tools & Concepts'];
-
-  const skillGroups = [
-    {
-      category: 'Languages',
-      name: 'Java',
-      icon: '☕',
-      desc: 'Object-Oriented Programming, Data Structures, Algorithmic Logic',
-    },
-    {
-      category: 'Languages',
-      name: 'Python',
-      icon: '🐍',
-      desc: 'Problem Solving, Scripting, AI/ML Concepts & Data Handling',
-    },
-    {
-      category: 'Languages',
-      name: 'JavaScript (ES6+)',
-      icon: '🟨',
-      desc: 'Async/Await, Promises, Closures, DOM Operations, ES Modules',
-    },
-    {
-      category: 'Frontend',
-      name: 'React.js',
-      icon: '⚛️',
-      desc: 'Functional Components, Custom Hooks, State Management, Context API',
-    },
-    {
-      category: 'Frontend',
-      name: 'HTML5 & CSS3',
-      icon: '🎨',
-      desc: 'Semantic Markup, Flexbox, CSS Grid, Responsive Layouts',
-    },
-    {
-      category: 'Frontend',
-      name: 'Bootstrap',
-      icon: '💜',
-      desc: 'Responsive Grid Layouts, Utility Classes, UI Components',
-    },
-    {
-      category: 'Backend & DB',
-      name: 'Node.js',
-      icon: '🟩',
-      desc: 'Server-side Event-Driven Runtime, Modular Architecture',
-    },
-    {
-      category: 'Backend & DB',
-      name: 'Express.js',
-      icon: '🚀',
-      desc: 'REST API Controllers, Custom Middleware, Route Handlers',
-    },
-    {
-      category: 'Backend & DB',
-      name: 'RESTful APIs',
-      icon: '🔗',
-      desc: 'CRUD Endpoints, JSON Payloads, HTTP Status Codes & Validation',
-    },
-    {
-      category: 'Backend & DB',
-      name: 'MongoDB & Atlas',
-      icon: '🍃',
-      desc: 'NoSQL Schemas, Document Storage, Cloud Database Deployment',
-    },
-    {
-      category: 'Backend & DB',
-      name: 'MySQL',
-      icon: '🐬',
-      desc: 'Relational Database Management (DBMS), SQL Queries & Tables',
-    },
-    {
-      category: 'Tools & Concepts',
-      name: 'Git & GitHub',
-      icon: '🐙',
-      desc: 'Version Control, Code Repositories, Branching & Merging',
-    },
-    {
-      category: 'Tools & Concepts',
-      name: 'VS Code',
-      icon: '💻',
-      desc: 'Modern IDE Tooling, Debugging, Formatting, Code Extensions',
-    },
-    {
-      category: 'Tools & Concepts',
-      name: 'Postman',
-      icon: '⚡',
-      desc: 'API Endpoint Testing, Request Payloads, Environment Setup',
-    },
-    {
-      category: 'Tools & Concepts',
-      name: 'OOP & Data Structures',
-      icon: '🧠',
-      desc: 'Inheritance, Polymorphism, Abstraction, Arrays, Trees, Algorithms',
-    },
-  ];
-
-  const filteredSkills =
-    activeCategory === 'All'
-      ? skillGroups
-      : skillGroups.filter((s) => s.category === activeCategory);
-
   return (
-    <section id="skills">
-      <div className="section-container">
-        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <div className="section-title-badge">
-            <Cpu size={14} />
-            My Skills
-          </div>
-          <h2 className="section-heading">
-            Technical <span className="gradient-text">Toolkit & Capabilities</span>
-          </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            A structured overview of software development languages, frameworks, databases, and core computer science tools.
-          </p>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-            gap: '8px',
-            marginBottom: '36px',
-          }}
+    <section id="skills" className="section-wrap">
+      <div className="container-xl">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          style={{ marginBottom: '40px' }}
         >
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
+          <div className="section-kicker">
+            <Layers size={14} />
+            Technical Stack
+          </div>
+          <h2 className="section-title">
+            Tools & <span className="text-neon">Technologies</span>
+          </h2>
+          <p className="section-desc">
+            A cohesive full-stack toolkit spanning responsive frontend engineering, backend APIs, databases, and version control.
+          </p>
+        </motion.div>
+
+        <div className="skills-groups-grid">
+          {SKILLS_CATEGORIES.map((group, groupIdx) => (
+            <motion.div
+              key={group.category}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: groupIdx * 0.06 }}
+              className="glass-panel"
               style={{
-                padding: '8px 18px',
-                borderRadius: 'var(--radius-full)',
-                border: activeCategory === cat ? '1px solid var(--primary)' : '1px solid var(--border-color)',
-                background: activeCategory === cat ? 'var(--primary-light)' : 'var(--bg-secondary)',
-                color: activeCategory === cat ? 'var(--primary)' : 'var(--text-muted)',
-                fontWeight: activeCategory === cat ? 700 : 600,
-                fontSize: '0.875rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
+                padding: '26px',
+                gridColumn: groupIdx === SKILLS_CATEGORIES.length - 1 ? '1 / -1' : undefined,
               }}
             >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Skill Cards Grid - Clean Badges without fake percentage bars */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-            gap: '20px',
-          }}
-        >
-          {filteredSkills.map((skill, index) => (
-            <div key={index} className="glass-card" style={{ padding: '20px' }}>
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '10px',
-                  marginBottom: '10px',
+                  justifyContent: 'space-between',
+                  marginBottom: '18px',
                 }}
               >
-                <span style={{ fontSize: '1.4rem' }}>{skill.icon}</span>
-                <div>
-                  <h3 style={{ fontSize: '1.05rem', color: 'var(--text-main)', fontWeight: 700 }}>
-                    {skill.name}
-                  </h3>
-                  <span
-                    style={{
-                      fontSize: '0.75rem',
-                      color: 'var(--text-dim)',
-                      fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.5px',
-                    }}
-                  >
-                    {skill.category}
-                  </span>
-                </div>
+                <h3 className="font-display" style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+                  {group.category}
+                </h3>
+                <span
+                  className="font-mono"
+                  style={{
+                    fontSize: '0.72rem',
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    background: 'var(--accent-soft)',
+                    border: '1px solid var(--border-accent)',
+                    color: 'var(--accent)',
+                    fontWeight: 600,
+                  }}
+                >
+                  {group.accent}
+                </span>
               </div>
 
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 500, lineHeight: 1.5 }}>
-                {skill.desc}
-              </p>
-            </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
+                  gap: '12px',
+                }}
+              >
+                {group.items.map((skill) => (
+                  <motion.div
+                    key={skill.id}
+                    whileHover={{ y: -3, scale: 1.015 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '13px 14px',
+                      borderRadius: '14px',
+                      background: 'var(--input-bg)',
+                      border: '1px solid var(--border-subtle)',
+                      transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = 'var(--border-accent)';
+                      e.currentTarget.style.boxShadow = '0 0 20px var(--accent-glow)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = 'var(--border-subtle)';
+                      e.currentTarget.style.boxShadow = 'none';
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '11px',
+                        background: 'var(--bg-glass-strong)',
+                        border: '1px solid var(--border-glass)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <TechLogo id={skill.id} size={24} />
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--text-main)' }}>
+                        {skill.name}
+                      </div>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                        {skill.level}
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

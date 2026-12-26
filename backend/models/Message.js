@@ -13,7 +13,8 @@ const messageSchema = new mongoose.Schema(
       required: [true, 'Email is required'],
       trim: true,
       lowercase: true,
-      match: [/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please provide a valid email address']
+      maxlength: [150, 'Email cannot exceed 150 characters'],
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'Please provide a valid email address']
     },
     subject: {
       type: String,
@@ -36,5 +37,8 @@ const messageSchema = new mongoose.Schema(
     timestamps: true
   }
 );
+
+messageSchema.index({ createdAt: -1 });
+messageSchema.index({ email: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Message', messageSchema);

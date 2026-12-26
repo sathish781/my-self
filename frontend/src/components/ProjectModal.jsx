@@ -1,221 +1,175 @@
-import React from 'react';
-import { X, ExternalLink, Github, CheckCircle2, Star, Heart, Layers, Cpu, AlertTriangle, ShieldCheck } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { CheckCircle2, ExternalLink, Github, Heart, X } from 'lucide-react';
 
-const ProjectModal = ({ project, onClose, onLike, likesCount }) => {
-  if (!project) return null;
+const ProjectModal = ({ project, likes, onLike, onClose }) => {
+  useEffect(() => {
+    if (!project) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [project, onClose]);
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 10000,
-        background: 'rgba(24, 26, 21, 0.7)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px',
-      }}
-      onClick={onClose}
-    >
-      <div
-        className="glass-card"
-        style={{
-          width: '740px',
-          maxWidth: '100%',
-          maxHeight: '90vh',
-          overflowY: 'auto',
-          padding: 'clamp(24px, 4vw, 36px)',
-          borderRadius: '24px',
-          background: 'var(--bg-card)',
-          boxShadow: 'var(--shadow-lg)',
-          position: 'relative',
-        }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Close Button */}
-        <button
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} details`}
           style={{
-            position: 'absolute',
-            top: '20px',
-            right: '20px',
-            width: '36px',
-            height: '36px',
-            borderRadius: '50%',
-            background: 'var(--bg-secondary)',
-            border: '1px solid var(--border-color)',
+            position: 'fixed',
+            inset: 0,
+            zIndex: 200,
+            background: 'rgba(0, 0, 0, 0.78)',
+            backdropFilter: 'blur(10px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            cursor: 'pointer',
-            color: 'var(--text-main)',
+            padding: '20px',
           }}
         >
-          <X size={18} />
-        </button>
-
-        {/* Category Header */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-          <span
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.25 }}
+            onClick={(e) => e.stopPropagation()}
+            className="glass-panel"
             style={{
-              fontSize: '0.8rem',
-              color: 'var(--accent-terracotta)',
-              fontWeight: 800,
-              textTransform: 'uppercase',
-              letterSpacing: '1px',
+              width: 'min(720px, 100%)',
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              background: 'var(--bg-glass-strong)',
+              border: '1px solid var(--border-accent)',
+              padding: '26px',
             }}
           >
-            {project.category}
-          </span>
-          {project.featured && (
-            <span
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '14px', marginBottom: '18px' }}>
+              <div>
+                <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent)', fontWeight: 700 }}>
+                  {project.category}
+                </span>
+                <h3 className="font-display" style={{ fontSize: '1.6rem', fontWeight: 700, marginTop: '4px' }}>
+                  {project.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close project modal"
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '11px',
+                  border: '1px solid var(--border-glass)',
+                  background: 'var(--input-bg)',
+                  color: 'var(--text-main)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div
               style={{
-                background: 'var(--accent-green-light)',
-                color: 'var(--accent-green)',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                padding: '2px 10px',
-                borderRadius: 'var(--radius-full)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
+                borderRadius: '16px',
+                overflow: 'hidden',
+                border: '1px solid var(--border-glass)',
+                marginBottom: '20px',
               }}
             >
-              <Star size={12} fill="currentColor" /> Featured Work
-            </span>
-          )}
-        </div>
+              <img
+                src={project.image}
+                alt={`${project.title} preview`}
+                style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
 
-        {/* Title */}
-        <h2 style={{ fontSize: '1.8rem', color: 'var(--text-main)', fontWeight: 800, marginBottom: '14px' }}>
-          {project.title}
-        </h2>
-
-        {/* Overview */}
-        <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.6, fontWeight: 500, marginBottom: '24px' }}>
-          {project.description}
-        </p>
-
-        {/* Problem Statement & Solution Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', marginBottom: '24px' }}>
-          <div style={{ background: 'var(--bg-secondary)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-            <h4 style={{ fontSize: '0.95rem', color: 'var(--accent-terracotta)', fontWeight: 700, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <AlertTriangle size={16} /> Problem Statement:
-            </h4>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              {project.problem || 'Standard tools lacked real-time integration and user-friendly interface for seamless decision making.'}
+            <p style={{ color: 'var(--text-muted)', marginBottom: '14px', lineHeight: 1.65 }}>
+              <strong style={{ color: 'var(--text-main)' }}>Problem:</strong> {project.problem}
             </p>
-          </div>
-
-          <div style={{ background: 'var(--bg-secondary)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-            <h4 style={{ fontSize: '0.95rem', color: 'var(--accent-green)', fontWeight: 700, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={16} /> Technical Solution:
-            </h4>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              {project.solution || 'Built an end-to-end full-stack application with real-time mapping, REST APIs, and database orchestration.'}
+            <p style={{ color: 'var(--text-muted)', marginBottom: '20px', lineHeight: 1.65 }}>
+              <strong style={{ color: 'var(--text-main)' }}>Solution:</strong> {project.solution}
             </p>
-          </div>
-        </div>
 
-        {/* Key Features */}
-        <div style={{ marginBottom: '24px' }}>
-          <h4 style={{ fontSize: '1.05rem', color: 'var(--text-main)', fontWeight: 700, marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Layers size={18} color="var(--accent-green)" /> Key Technical Features:
-          </h4>
-          <div style={{ display: 'grid', gap: '8px' }}>
-            {project.highlights.map((item, idx) => (
-              <div
-                key={idx}
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px',
-                  background: 'var(--bg-secondary)',
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  border: '1px solid var(--border-color)',
-                }}
-              >
-                <CheckCircle2 size={16} color="var(--accent-green)" style={{ marginTop: '2px', flexShrink: 0 }} />
-                <span style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600 }}>{item}</span>
+            <div style={{ marginBottom: '20px' }}>
+              <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent)', fontWeight: 700, marginBottom: '10px' }}>
+                KEY HIGHLIGHTS
               </div>
-            ))}
-          </div>
-        </div>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {project.highlights.map((item) => (
+                  <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '9px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                    <CheckCircle2 size={16} color="var(--accent)" style={{ flexShrink: 0 }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-        {/* Tech Stack Pills */}
-        <div style={{ marginBottom: '28px' }}>
-          <h4 style={{ fontSize: '1.05rem', color: 'var(--text-main)', fontWeight: 700, marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Cpu size={18} color="var(--accent-terracotta)" /> Technologies Used:
-          </h4>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {project.tags.map((tag, tIdx) => (
-              <span
-                key={tIdx}
-                style={{
-                  padding: '5px 12px',
-                  background: 'var(--bg-secondary)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: '6px',
-                  fontSize: '0.8rem',
-                  color: 'var(--text-main)',
-                  fontWeight: 600,
-                  fontFamily: 'var(--font-mono)',
-                }}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'space-between', alignItems: 'center', paddingTop: '16px', borderTop: '1px solid var(--border-subtle)' }}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-glass"
+                  style={{ padding: '10px 16px', fontSize: '0.86rem' }}
+                >
+                  <Github size={16} />
+                  View Repository
+                </a>
+                {project.demoUrl ? (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-neon"
+                    style={{ padding: '10px 16px', fontSize: '0.86rem' }}
+                  >
+                    <ExternalLink size={16} />
+                    Open Live Demo
+                  </a>
+                ) : (
+                  <span
+                    className="font-mono"
+                    style={{
+                      padding: '10px 14px',
+                      borderRadius: '12px',
+                      fontSize: '0.8rem',
+                      color: 'var(--text-muted)',
+                      border: '1px dashed var(--border-accent)',
+                      background: 'var(--accent-soft)',
+                    }}
+                  >
+                    Live Demo URL: Editable Placeholder
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={onLike}
+                className="btn-glass"
+                style={{ padding: '10px 14px', fontSize: '0.86rem' }}
               >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-              style={{ padding: '10px 20px' }}
-            >
-              <Github size={16} /> Repository
-            </a>
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-              style={{ padding: '10px 20px' }}
-            >
-              <ExternalLink size={16} /> Live Demo
-            </a>
-          </div>
-
-          <button
-            onClick={() => onLike(project.title)}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 16px',
-              borderRadius: 'var(--radius-full)',
-              background: 'var(--accent-terracotta-light)',
-              border: '1px solid var(--border-color)',
-              color: 'var(--accent-terracotta)',
-              fontWeight: 700,
-              fontSize: '0.875rem',
-              cursor: 'pointer',
-            }}
-          >
-            <Heart size={16} fill="currentColor" /> {likesCount || 0} Likes
-          </button>
-        </div>
-      </div>
-    </div>
+                <Heart size={15} color="var(--accent)" fill="var(--accent)" />
+                {likes}
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

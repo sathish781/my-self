@@ -1,188 +1,112 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Terminal } from 'lucide-react';
+import { Github, Linkedin, Mail, Terminal } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
   return (
     <footer
       style={{
-        background: 'var(--bg-card)',
-        borderTop: '1px solid var(--border-color)',
-        paddingTop: '50px',
-        paddingBottom: '36px',
         position: 'relative',
+        zIndex: 2,
+        borderTop: '1px solid var(--border-subtle)',
+        background: 'var(--bg-glass-strong)',
+        backdropFilter: 'blur(18px)',
+        padding: '44px 20px 30px',
       }}
     >
-      <div className="section-container" style={{ padding: '0 24px' }}>
+      <div className="container-xl">
         <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
-            justifyContent: 'space-between',
             alignItems: 'center',
+            justifyContent: 'space-between',
             gap: '24px',
-            marginBottom: '32px',
+            marginBottom: '28px',
           }}
         >
-          {/* Logo & Intro */}
           <div>
-            <a
-              href="#hero"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                marginBottom: '10px',
-              }}
-            >
-              <div
+            <a href="#home" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+              <span
                 style={{
-                  width: '34px',
-                  height: '34px',
-                  borderRadius: '8px',
-                  background: 'var(--text-main)',
-                  display: 'flex',
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '9px',
+                  background: 'var(--accent-soft)',
+                  border: '1px solid var(--border-accent)',
+                  display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: 'var(--bg-primary)',
+                  color: 'var(--accent)',
                 }}
               >
-                <Terminal size={18} />
-              </div>
-              <span style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                Sathish<span style={{ color: 'var(--accent-terracotta)' }}>.</span>dev
+                <Terminal size={16} />
+              </span>
+              <span className="font-display" style={{ fontWeight: 700, fontSize: '1.1rem' }}>
+                Sathish<span style={{ color: 'var(--accent)' }}>.dev</span>
               </span>
             </a>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', maxWidth: '380px', fontWeight: 500 }}>
-              Full Stack Software Developer & B.E. Computer Science Engineering Student.
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', maxWidth: '360px' }}>
+              {PROFILE.role} · Building modern web platforms & applied AI systems.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
-            <a href="#about" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-              About
-            </a>
-            <a href="#skills" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-              Skills
-            </a>
-            <a href="#projects" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-              Projects
-            </a>
-            <a href="#education" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-              Education
-            </a>
-            <a href="#certifications" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-              Certifications
-            </a>
-            <a href="#contact" style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-              Contact
-            </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', fontSize: '0.88rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#journey">Journey</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
           </div>
 
-          {/* Social Links & Back To Top */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <a
-              href="https://github.com/sathish781"
+              href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: 'var(--radius-md)',
-                background: 'var(--bg-secondary)',
-                border: '1px solid var(--border-color)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--text-main)',
-              }}
               aria-label="GitHub"
+              className="btn-glass"
+              style={{ padding: '10px', borderRadius: '11px' }}
             >
-              <Github size={16} />
+              <Github size={17} />
             </a>
             <a
-              href="https://www.linkedin.com/in/sathish-kumar-s-121522400"
+              href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: 'var(--radius-md)',
-                background: 'var(--bg-secondary)',
-                border: '1px solid var(--border-color)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#0284c7',
-              }}
               aria-label="LinkedIn"
+              className="btn-glass"
+              style={{ padding: '10px', borderRadius: '11px' }}
             >
-              <Linkedin size={16} />
+              <Linkedin size={17} />
             </a>
             <a
-              href="mailto:sathishkumar46506@gmail.com"
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: 'var(--radius-md)',
-                background: 'var(--bg-secondary)',
-                border: '1px solid var(--border-color)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)',
-              }}
+              href={`mailto:${PROFILE.email}`}
               aria-label="Email"
+              className="btn-glass"
+              style={{ padding: '10px', borderRadius: '11px' }}
             >
-              <Mail size={16} />
+              <Mail size={17} />
             </a>
-
-            {/* Back to Top Button */}
-            <button
-              onClick={scrollToTop}
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: 'var(--radius-md)',
-                background: 'var(--text-main)',
-                border: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--bg-primary)',
-                cursor: 'pointer',
-              }}
-              title="Back to top"
-            >
-              <ArrowUp size={16} />
-            </button>
           </div>
         </div>
 
-        {/* Divider & Copyright */}
         <div
           style={{
-            borderTop: '1px solid var(--border-color)',
             paddingTop: '20px',
+            borderTop: '1px solid var(--border-subtle)',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
-            alignItems: 'center',
             gap: '12px',
-            fontSize: '0.825rem',
+            fontSize: '0.82rem',
             color: 'var(--text-dim)',
-            fontWeight: 500,
           }}
         >
-          <div>© {new Date().getFullYear()} Sathish Kumar S. All rights reserved.</div>
-          <div>Built with React, Express, Node.js & MongoDB</div>
+          <span>© {new Date().getFullYear()} {PROFILE.fullName}. All rights reserved.</span>
+          <span className="font-mono" style={{ color: 'var(--accent)' }}>{PROFILE.domain}</span>
         </div>
       </div>
     </footer>

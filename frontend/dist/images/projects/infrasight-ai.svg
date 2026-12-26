@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="i1" cx="35%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FF263F" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="topo" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="24" r="18" stroke="#FFFFFF" stroke-opacity="0.04" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#0A0A0C"/>
+  <rect width="800" height="450" fill="url(#topo)"/>
+  <rect width="800" height="450" fill="url(#i1)"/>
+  <!-- Geospatial Ward Polygons -->
+  <polygon points="150,110 290,85 340,200 210,255 125,195" fill="#FF263F" fill-opacity="0.16" stroke="#FF263F" stroke-width="2"/>
+  <polygon points="290,85 450,105 470,225 340,200" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <polygon points="210,255 340,200 430,315 265,365" fill="#FF263F" fill-opacity="0.08" stroke="#FF263F" stroke-opacity="0.6" stroke-width="1.5"/>
+  <polygon points="340,200 470,225 540,340 430,315" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Satellite Scan Ring -->
+  <circle cx="235" cy="175" r="78" stroke="#FF263F" stroke-opacity="0.5" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <circle cx="235" cy="175" r="7" fill="#FF263F"/>
+  <!-- Right Analytics Panel -->
+  <rect x="530" y="65" width="225" height="320" rx="16" fill="#121216" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="554" y="102" fill="#FF263F" font-family="monospace" font-size="12" font-weight="700">GEOSPATIAL GAP SCAN</text>
+  <text x="554" y="128" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="700">Ward #14 Priority</text>
+  <!-- Bars -->
+  <text x="554" y="168" fill="#A1A1AA" font-family="monospace" font-size="11">WATER SUPPLY</text>
+  <rect x="554" y="178" width="175" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.1"/>
+  <rect x="554" y="178" width="136" height="8" rx="4" fill="#FF263F"/>
+  <text x="554" y="216" fill="#A1A1AA" font-family="monospace" font-size="11">ROAD ACCESS</text>
+  <rect x="554" y="226" width="175" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.1"/>
+  <rect x="554" y="226" width="102" height="8" rx="4" fill="#FF5E73"/>
+  <text x="554" y="264" fill="#A1A1AA" font-family="monospace" font-size="11">SANITATION</text>
+  <rect x="554" y="274" width="175" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.1"/>
+  <rect x="554" y="274" width="154" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.65"/>
+  <rect x="554" y="314" width="175" height="44" rx="10" fill="#FF263F" fill-opacity="0.14" stroke="#FF263F" stroke-opacity="0.4"/>
+  <text x="572" y="341" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">TENSOR'26 AI PROJECT</text>
+</svg>

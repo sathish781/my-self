@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="b1" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FF263F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#0A0A0C"/>
+  <rect width="800" height="450" fill="url(#b1)"/>
+  <!-- Prompt Bar -->
+  <rect x="130" y="46" width="540" height="54" rx="14" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <circle cx="164" cy="73" r="6" fill="#FF263F"/>
+  <text x="184" y="78" fill="#E4E4E7" font-family="monospace" font-size="14">Compare architectural trade-offs across 3 AI models...</text>
+  <!-- Connector lines -->
+  <path d="M400 100 V135 M400 135 H185 V165 M400 135 V165 M400 135 H615 V165" stroke="#FF263F" stroke-opacity="0.55" stroke-width="2"/>
+  <!-- Model Card 1 -->
+  <rect x="70" y="165" width="210" height="225" rx="16" fill="#121216" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <rect x="90" y="185" width="84" height="24" rx="6" fill="#FF263F" fill-opacity="0.18"/>
+  <text x="102" y="201" fill="#FF5E73" font-family="monospace" font-size="11" font-weight="700">MODEL A</text>
+  <rect x="90" y="226" width="165" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="90" y="248" width="140" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.1"/>
+  <rect x="90" y="270" width="155" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.1"/>
+  <text x="90" y="362" fill="#A1A1AA" font-family="monospace" font-size="12">Latency: 420ms</text>
+  <!-- Model Card 2 (Best Highlight) -->
+  <rect x="295" y="155" width="210" height="245" rx="16" fill="#161114" stroke="#FF263F" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="315" y="177" width="96" height="24" rx="6" fill="#FF263F"/>
+  <text x="326" y="193" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">MODEL B ★</text>
+  <rect x="315" y="220" width="170" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.28"/>
+  <rect x="315" y="242" width="150" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="315" y="264" width="162" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="315" y="286" width="120" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="315" y="372" fill="#FF5E73" font-family="monospace" font-size="12" font-weight="700">Score: 97.2% · 290ms</text>
+  <!-- Model Card 3 -->
+  <rect x="520" y="165" width="210" height="225" rx="16" fill="#121216" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <rect x="540" y="185" width="84" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.1"/>
+  <text x="552" y="201" fill="#E4E4E7" font-family="monospace" font-size="11" font-weight="700">MODEL C</text>
+  <rect x="540" y="226" width="165" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="540" y="248" width="130" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.1"/>
+  <rect x="540" y="270" width="150" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.1"/>
+  <text x="540" y="362" fill="#A1A1AA" font-family="monospace" font-size="12">Latency: 510ms</text>
+</svg>
